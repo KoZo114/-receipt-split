@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7fb">
+
   <title>レシート割り勘マスター</title>
 
   <style>
@@ -13,13 +14,17 @@
       --text: #1f2937;
       --muted: #6b7280;
       --line: #e5e7eb;
+
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --primary-soft: #eff6ff;
+
       --danger: #b91c1c;
       --danger-soft: #fef2f2;
+
       --success: #065f46;
       --success-soft: #ecfdf5;
+
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
     }
 
@@ -34,8 +39,16 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
-        "Yu Gothic", Meiryo, sans-serif;
+
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Hiragino Sans",
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+
       background: var(--bg);
       color: var(--text);
     }
@@ -51,58 +64,82 @@
     }
 
     .container {
-      width: min(860px, calc(100% - 28px));
+      width: min(980px, calc(100% - 24px));
       margin: 0 auto;
-      padding: 28px 0 calc(56px + env(safe-area-inset-bottom));
+
+      padding:
+        24px
+        0
+        calc(60px + env(safe-area-inset-bottom));
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      font-size: clamp(28px, 7vw, 40px);
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    h3 {
+      font-size: 17px;
+    }
+
+    p {
+      line-height: 1.6;
     }
 
     .header {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 22px;
+      gap: 16px;
+      align-items: flex-start;
+
+      margin-bottom: 20px;
     }
 
     .eyebrow {
-      margin: 0 0 4px;
+      margin-bottom: 4px;
+
       color: var(--primary);
       font-size: 13px;
       font-weight: 800;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(28px, 7vw, 40px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-
-    h2 {
-      margin: 0 0 18px;
-      font-size: 20px;
-    }
-
-    h3 {
-      margin: 0 0 12px;
-      font-size: 17px;
-    }
-
-    p {
-      line-height: 1.65;
+    .sub,
+    .hint,
+    .small {
+      color: var(--muted);
     }
 
     .sub {
-      margin: 0;
-      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .hint,
+    .small {
+      font-size: 13px;
     }
 
     .card {
       margin-bottom: 16px;
       padding: 20px;
+
       border: 1px solid var(--line);
       border-radius: 18px;
+
       background: var(--card);
+
       box-shadow: var(--shadow);
     }
 
@@ -114,21 +151,19 @@
 
     .grid {
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     .grid-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
     }
 
     .field {
       display: grid;
       gap: 7px;
-      margin-bottom: 16px;
-    }
 
-    .field:last-child {
-      margin-bottom: 0;
+      margin-bottom: 14px;
     }
 
     label,
@@ -141,10 +176,13 @@
     select {
       width: 100%;
       min-height: 46px;
+
       padding: 11px 12px;
+
       border: 1px solid #cfd6df;
       border-radius: 11px;
-      background: #fff;
+
+      background: white;
       color: var(--text);
     }
 
@@ -154,115 +192,166 @@
       border-color: var(--primary);
     }
 
-    .money-wrap {
+    .money {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
       align-items: center;
     }
 
-    .money-wrap span {
+    .money span {
       color: var(--muted);
       font-weight: 700;
     }
 
     .btn {
       min-height: 46px;
+
       padding: 11px 16px;
+
       border: 0;
       border-radius: 11px;
+
       cursor: pointer;
+
       font-weight: 800;
     }
 
-    .btn-primary {
+    .primary {
       background: var(--primary);
-      color: #fff;
+      color: white;
     }
 
-    .btn-primary:hover {
+    .primary:hover {
       background: var(--primary-dark);
     }
 
-    .btn-danger {
+    .ghost {
+      border: 1px solid var(--line);
+
+      background: white;
+      color: var(--text);
+    }
+
+    .danger {
       background: var(--danger-soft);
       color: var(--danger);
     }
 
-    .btn-ghost {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--text);
-    }
-
-    .btn-wide {
+    .wide {
       width: 100%;
-      margin-top: 16px;
     }
 
-    .people-list {
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+
+      margin-top: 12px;
     }
 
-    .person-chip {
+    .chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+
       padding: 8px 9px 8px 12px;
+
       border-radius: 999px;
+
       background: #eef2ff;
+
       font-weight: 800;
     }
 
-    .person-chip button {
+    .chip button {
       width: 27px;
       height: 27px;
+
       padding: 0;
+
       border: 0;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.08);
-      cursor: pointer;
-      color: var(--text);
-      font-weight: 900;
-    }
 
-    .hint {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 13px;
+      background: rgba(15, 23, 42, 0.08);
+
+      font-weight: 900;
     }
 
     .section-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      align-items: center;
+
+      margin-bottom: 14px;
     }
 
     .section-head h2 {
-      margin: 0;
+      margin-bottom: 0;
     }
 
     .badge {
       padding: 6px 10px;
+
       border-radius: 999px;
+
       background: var(--primary-soft);
       color: var(--primary);
+
       font-size: 12px;
       font-weight: 900;
-      white-space: nowrap;
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 8px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 10px 11px;
+
+      border: 1px solid var(--line);
+      border-radius: 11px;
+
+      background: white;
+
+      font-weight: 700;
+    }
+
+    .check input {
+      width: 20px;
+      height: 20px;
+      min-height: 0;
+
+      margin: 0;
     }
 
     .setting-row {
       display: grid;
-      grid-template-columns: minmax(120px, 1fr) minmax(140px, 210px);
-      gap: 14px;
+
+      grid-template-columns:
+        minmax(120px, 1fr)
+        minmax(150px, 220px);
+
+      gap: 12px;
       align-items: center;
-      padding: 12px 0;
+
+      padding: 10px 0;
+
       border-bottom: 1px solid #edf0f4;
     }
 
@@ -270,49 +359,150 @@
       border-bottom: 0;
     }
 
+    .fixed-row {
+      grid-template-columns:
+        minmax(120px, 1fr)
+        minmax(150px, 220px)
+        minmax(120px, auto);
+    }
+
     .setting-name {
       font-weight: 800;
     }
 
-    .fixed-row {
-      grid-template-columns: minmax(120px, 1fr) minmax(150px, 220px) minmax(125px, auto);
-    }
-
-    .checkbox-label {
+    .inline-check {
       display: flex;
       align-items: center;
       gap: 8px;
+
       font-weight: 700;
-      white-space: nowrap;
     }
 
-    .checkbox-label input {
+    .inline-check input {
       width: 20px;
-      min-height: auto;
       height: 20px;
+      min-height: 0;
+
       margin: 0;
     }
 
     .error {
-      margin: 14px 0 0;
+      margin-top: 12px;
       padding: 12px 13px;
+
       border-radius: 10px;
+
       background: var(--danger-soft);
       color: #991b1b;
+
       font-weight: 800;
     }
 
     .success {
-      margin: 16px 0 0;
+      margin-top: 14px;
       padding: 12px 13px;
+
       border-radius: 10px;
+
       background: var(--success-soft);
       color: var(--success);
+
       font-weight: 800;
     }
 
     .hidden {
       display: none !important;
+    }
+
+    .preview {
+      margin-top: 14px;
+      padding: 14px;
+
+      border-radius: 12px;
+
+      background: var(--primary-soft);
+    }
+
+    .preview-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 8px;
+    }
+
+    .preview-item {
+      padding: 10px;
+
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+
+      background: white;
+    }
+
+    .preview-item span {
+      display: block;
+
+      margin-bottom: 4px;
+
+      color: var(--muted);
+
+      font-size: 12px;
+    }
+
+    .receipt-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .receipt-card {
+      padding: 14px;
+
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .receipt-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .receipt-id {
+      margin-bottom: 3px;
+
+      color: var(--primary);
+
+      font-weight: 900;
+    }
+
+    .receipt-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+
+      margin-top: 8px;
+
+      color: var(--muted);
+
+      font-size: 13px;
+    }
+
+    .receipt-actions {
+      display: flex;
+      gap: 8px;
+
+      margin-top: 12px;
+    }
+
+    .receipt-actions .btn {
+      min-height: 38px;
+
+      padding: 8px 11px;
+
+      font-size: 13px;
     }
 
     .table-wrap {
@@ -323,13 +513,16 @@
     table {
       width: 100%;
       min-width: 760px;
+
       border-collapse: collapse;
     }
 
     th,
     td {
       padding: 11px 9px;
+
       border-bottom: 1px solid var(--line);
+
       text-align: right;
       white-space: nowrap;
     }
@@ -341,37 +534,48 @@
 
     th {
       color: var(--muted);
+
       font-size: 12px;
     }
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
       gap: 10px;
-      margin-top: 18px;
+
+      margin-top: 16px;
     }
 
-    .summary-box {
+    .summary {
       padding: 14px;
+
       border: 1px solid var(--line);
       border-radius: 12px;
     }
 
-    .summary-box span {
+    .summary span {
       display: block;
+
       margin-bottom: 5px;
+
       color: var(--muted);
+
       font-size: 12px;
     }
 
-    .summary-box strong {
+    .summary strong {
       font-size: 18px;
     }
 
     .settlement {
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 16px;
+
       border-radius: 12px;
+
       background: var(--primary-soft);
     }
 
@@ -380,20 +584,11 @@
       padding-left: 22px;
     }
 
-    .settlement li + li {
-      margin-top: 7px;
-    }
+    @media (max-width: 720px) {
 
-    .small-note {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media (max-width: 680px) {
       .container {
-        width: min(100% - 20px, 860px);
-        padding-top: 20px;
+        width: min(100% - 20px, 980px);
+        padding-top: 18px;
       }
 
       .header {
@@ -401,10 +596,11 @@
       }
 
       .header .btn {
-        margin-top: 14px;
+        margin-top: 12px;
       }
 
-      .grid-2 {
+      .grid-2,
+      .preview-grid {
         grid-template-columns: 1fr;
       }
 
@@ -412,10 +608,14 @@
         flex-direction: column;
       }
 
+      .checks {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+
       .setting-row,
       .fixed-row {
         grid-template-columns: 1fr;
-        gap: 8px;
       }
 
       .summary-grid {
@@ -423,7 +623,8 @@
       }
 
       .card {
-        padding: 17px;
+        padding: 16px;
+
         border-radius: 16px;
       }
     }
@@ -431,101 +632,385 @@
 </head>
 
 <body>
-  <main class="container">
 
-    <header class="header">
-      <div>
-        <p class="eyebrow">GitHub Pages対応・ブラウザだけで動作</p>
-        <h1>レシート割り勘マスター</h1>
-        <p class="sub">名前と金額を手入力して、正確に割り勘・精算できます。</p>
-      </div>
+<main class="container">
 
-      <button id="resetBtn" class="btn btn-ghost" type="button">
-        全データを初期化
-      </button>
-    </header>
+  <header class="header">
 
-    <section class="card">
-      <h2>1. 参加者</h2>
+    <div>
 
-      <div class="row">
-        <input
-          id="nameInput"
-          type="text"
-          maxlength="40"
-          autocomplete="off"
-          placeholder="例：田中"
-        >
-
-        <button id="addPersonBtn" class="btn btn-primary" type="button">
-          追加
-        </button>
-      </div>
-
-      <div id="peopleList" class="people-list"></div>
-
-      <p id="peopleHint" class="hint">
-        参加者を2人以上追加してください。
+      <p class="eyebrow">
+        複数レシート対応・GitHub Pages版
       </p>
-    </section>
 
-    <section class="card">
-      <h2>2. 会計情報</h2>
+      <h1>
+        レシート割り勘マスター
+      </h1>
 
-      <div class="grid grid-2">
+      <p class="sub">
+        レシートごとに支払者・負担者・分け方を登録して、
+        最後にまとめて精算します。
+      </p>
 
-        <div class="field">
-          <label for="totalInput">合計金額</label>
+    </div>
 
-          <div class="money-wrap">
-            <input
-              id="totalInput"
-              type="text"
-              inputmode="numeric"
-              autocomplete="off"
-              placeholder="例：12000"
-            >
-            <span>円</span>
-          </div>
-        </div>
+    <button
+      id="resetAllBtn"
+      class="btn ghost"
+      type="button"
+    >
+      全データを初期化
+    </button>
 
-        <div class="field">
-          <label for="payerSelect">立て替えた人</label>
+  </header>
 
-          <select id="payerSelect">
-            <option value="">選択してください</option>
-          </select>
-        </div>
 
-      </div>
+  <!-- 参加者 -->
 
-      <div class="grid grid-2">
+  <section class="card">
 
-        <div class="field">
-          <label for="splitMode">分け方</label>
+    <h2>
+      1. 参加者
+    </h2>
 
-          <select id="splitMode">
-            <option value="equal">均等割り</option>
-            <option value="ratio">比率で分ける</option>
-            <option value="fraction">分数で分ける</option>
-            <option value="fixed">固定額 + 残りを分ける</option>
-          </select>
-        </div>
+    <div class="row">
 
-        <div class="field">
-          <label for="remainderSelect">端数を負担する人</label>
+      <input
+        id="nameInput"
+        type="text"
+        maxlength="40"
+        autocomplete="off"
+        placeholder="例：田中"
+      >
 
-          <select id="remainderSelect">
-            <option value="">選択してください</option>
-          </select>
-        </div>
+      <button
+        id="addPersonBtn"
+        class="btn primary"
+        type="button"
+      >
+        参加者を追加
+      </button>
 
-      </div>
+    </div>
+
+    <div
+      id="peopleList"
+      class="chips"
+    ></div>
+
+    <p
+      id="peopleHint"
+      class="hint"
+    >
+      最初に参加者を2人以上追加してください。
+    </p>
+
+  </section>
+
+
+  <!-- 会計入力 -->
+
+  <section class="card">
+
+    <div class="section-head">
+
+      <h2>
+        2. 会計情報を入力
+      </h2>
+
+      <span
+        id="editBadge"
+        class="badge"
+      >
+        新規
+      </span>
+
+    </div>
+
+
+    <div class="grid grid-2">
 
       <div class="field">
-        <label for="roundingMode">端数処理</label>
 
-        <select id="roundingMode">
+        <label for="receiptTitle">
+          店名・メモ（任意）
+        </label>
+
+        <input
+          id="receiptTitle"
+          type="text"
+          maxlength="80"
+          placeholder="例：スーパー"
+        >
+
+      </div>
+
+
+      <div class="field">
+
+        <label for="receiptTotal">
+          合計金額
+        </label>
+
+        <div class="money">
+
+          <input
+            id="receiptTotal"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="例：8650"
+          >
+
+          <span>
+            円
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="grid grid-2">
+
+      <div class="field">
+
+        <label for="payerSelect">
+          支払者
+        </label>
+
+        <select id="payerSelect">
+
+          <option value="">
+            選択してください
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="field">
+
+        <label for="splitMode">
+          分け方
+        </label>
+
+        <select id="splitMode">
+
+          <option value="equal">
+            均等割り
+          </option>
+
+          <option value="ratio">
+            比率で分ける
+          </option>
+
+          <option value="fraction">
+            分数で分ける
+          </option>
+
+          <option value="fixed">
+            固定額 + 残りを分ける
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <div class="field">
+
+      <span class="field-label">
+        負担者
+      </span>
+
+      <div
+        id="burdenChecks"
+        class="checks"
+      ></div>
+
+      <p class="small">
+        この会計を負担する人だけにチェックを入れてください。
+      </p>
+
+    </div>
+
+
+    <div class="field">
+
+      <span class="field-label">
+        負担設定
+      </span>
+
+      <div id="splitSettings"></div>
+
+    </div>
+
+
+    <div class="toolbar">
+
+      <button
+        id="previewBtn"
+        class="btn primary"
+        type="button"
+      >
+        内容を確認
+      </button>
+
+      <button
+        id="cancelEditBtn"
+        class="btn ghost hidden"
+        type="button"
+      >
+        編集をやめる
+      </button>
+
+    </div>
+
+
+    <div
+      id="formError"
+      class="error hidden"
+      role="alert"
+    ></div>
+
+
+    <!-- 登録前確認 -->
+
+    <div
+      id="previewBox"
+      class="preview hidden"
+    >
+
+      <h3>
+        登録前の確認
+      </h3>
+
+      <div
+        id="previewSummary"
+        class="preview-grid"
+      ></div>
+
+
+      <div
+        class="table-wrap"
+        style="margin-top: 10px;"
+      >
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>
+                負担者
+              </th>
+
+              <th>
+                端数処理前の負担額
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="previewBurdenBody"></tbody>
+
+        </table>
+
+      </div>
+
+
+      <button
+        id="registerBtn"
+        class="btn primary wide"
+        type="button"
+        style="margin-top: 12px;"
+      >
+        この内容で登録
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- 登録済み -->
+
+  <section class="card">
+
+    <div class="section-head">
+
+      <h2>
+        3. 登録済み会計
+      </h2>
+
+      <span
+        id="receiptCountBadge"
+        class="badge"
+      >
+        0件
+      </span>
+
+    </div>
+
+    <div
+      id="receiptList"
+      class="receipt-list"
+    ></div>
+
+    <p
+      id="receiptEmpty"
+      class="hint"
+    >
+      まだ会計は登録されていません。
+    </p>
+
+  </section>
+
+
+  <!-- 最終精算 -->
+
+  <section class="card">
+
+    <h2>
+      4. 最終精算
+    </h2>
+
+
+    <div class="grid grid-2">
+
+      <div class="field">
+
+        <label for="finalRemainderPerson">
+          最終端数を負担する人
+        </label>
+
+        <select id="finalRemainderPerson">
+
+          <option value="">
+            選択してください
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="field">
+
+        <label for="finalRoundingMode">
+          最終端数処理
+        </label>
+
+        <select id="finalRoundingMode">
+
           <option value="yen">
             1円単位で正確に合わせる
           </option>
@@ -533,1884 +1018,4474 @@
           <option value="hundred">
             端数負担者以外を100円単位で切り捨てる
           </option>
+
         </select>
 
-        <p class="small-note">
-          100円単位の場合、端数負担者以外を100円単位にして、
-          差額を端数負担者にまとめます。
-        </p>
       </div>
 
-    </section>
+    </div>
 
-    <section class="card">
 
-      <div class="section-head">
-        <h2>3. 負担設定</h2>
-        <span id="modeBadge" class="badge">均等割り</span>
-      </div>
+    <p class="small">
+      端数処理は各レシートではなく、
+      登録済み会計をすべて合算した最後に1回だけ行います。
+    </p>
 
-      <div id="splitSettings"></div>
 
-      <button
-        id="calculateBtn"
-        class="btn btn-primary btn-wide"
-        type="button"
-      >
-        計算する
-      </button>
+    <button
+      id="finalCalcBtn"
+      class="btn primary wide"
+      type="button"
+    >
+      全レシートを集計する
+    </button>
 
-      <div
-        id="errorBox"
-        class="error hidden"
-        role="alert"
-      ></div>
 
-    </section>
+    <div
+      id="finalError"
+      class="error hidden"
+      role="alert"
+    ></div>
 
-    <section
-      id="resultCard"
-      class="card hidden"
+
+    <div
+      id="finalResult"
+      class="hidden"
     >
 
-      <h2>4. 計算結果</h2>
 
-      <div class="table-wrap">
+      <div
+        class="table-wrap"
+        style="margin-top: 16px;"
+      >
 
         <table>
 
           <thead>
+
             <tr>
-              <th>名前</th>
-              <th>支払済み</th>
-              <th>端数処理前</th>
-              <th>調整額</th>
-              <th>最終負担額</th>
-              <th>差額</th>
+
+              <th>
+                名前
+              </th>
+
+              <th>
+                支払済み
+              </th>
+
+              <th>
+                端数処理前
+              </th>
+
+              <th>
+                調整額
+              </th>
+
+              <th>
+                最終負担額
+              </th>
+
+              <th>
+                差額
+              </th>
+
             </tr>
+
           </thead>
 
-          <tbody id="resultBody"></tbody>
+          <tbody id="finalBody"></tbody>
 
         </table>
 
       </div>
 
+
       <div class="summary-grid">
 
-        <div class="summary-box">
-          <span>会計合計</span>
-          <strong id="summaryTotal">0円</strong>
+        <div class="summary">
+
+          <span>
+            全レシート合計
+          </span>
+
+          <strong id="sumReceipts">
+            0円
+          </strong>
+
         </div>
 
-        <div class="summary-box">
-          <span>支払済み合計</span>
-          <strong id="summaryPaid">0円</strong>
+
+        <div class="summary">
+
+          <span>
+            支払済み合計
+          </span>
+
+          <strong id="sumPaid">
+            0円
+          </strong>
+
         </div>
 
-        <div class="summary-box">
-          <span>最終負担額合計</span>
-          <strong id="summaryBurden">0円</strong>
+
+        <div class="summary">
+
+          <span>
+            最終負担額合計
+          </span>
+
+          <strong id="sumBurden">
+            0円
+          </strong>
+
         </div>
 
       </div>
 
+
       <div class="settlement">
 
-        <h3>精算方法</h3>
+        <h3>
+          精算方法
+        </h3>
 
         <ul id="settlementList"></ul>
 
       </div>
 
+
       <div
-        id="checkMessage"
+        id="finalCheck"
         class="success"
       ></div>
 
-    </section>
+    </div>
 
-  </main>
+  </section>
 
-  <script>
-    "use strict";
+</main>
 
-    const STORAGE_KEY = "receiptSplitMasterStandaloneV2";
 
-    const state = {
-      people: [],
-      total: "",
-      payer: "",
-      remainder: "",
-      splitMode: "equal",
-      roundingMode: "yen",
-      ratios: {},
-      fractions: {},
-      fixedAmounts: {},
-      restFlags: {}
-    };
+<script>
 
-    const el = {
-      nameInput: document.getElementById("nameInput"),
-      addPersonBtn: document.getElementById("addPersonBtn"),
-      peopleList: document.getElementById("peopleList"),
-      peopleHint: document.getElementById("peopleHint"),
+"use strict";
 
-      totalInput: document.getElementById("totalInput"),
-      payerSelect: document.getElementById("payerSelect"),
-      splitMode: document.getElementById("splitMode"),
-      remainderSelect: document.getElementById("remainderSelect"),
-      roundingMode: document.getElementById("roundingMode"),
 
-      splitSettings: document.getElementById("splitSettings"),
-      modeBadge: document.getElementById("modeBadge"),
+const STORAGE_KEY =
+  "receiptSplitMasterMultiV2";
 
-      calculateBtn: document.getElementById("calculateBtn"),
-      resetBtn: document.getElementById("resetBtn"),
-      errorBox: document.getElementById("errorBox"),
 
-      resultCard: document.getElementById("resultCard"),
-      resultBody: document.getElementById("resultBody"),
-      settlementList: document.getElementById("settlementList"),
-      summaryTotal: document.getElementById("summaryTotal"),
-      summaryPaid: document.getElementById("summaryPaid"),
-      summaryBurden: document.getElementById("summaryBurden"),
-      checkMessage: document.getElementById("checkMessage")
-    };
+const state = {
 
-    function absBigInt(n) {
-      return n < 0n ? -n : n;
+  people: [],
+
+  receipts: [],
+
+  editingId: null,
+
+  draft: null,
+
+  finalRemainder: "",
+
+  finalRounding: "yen"
+
+};
+
+
+const el = {
+
+  nameInput:
+    document.getElementById("nameInput"),
+
+  addPersonBtn:
+    document.getElementById("addPersonBtn"),
+
+  peopleList:
+    document.getElementById("peopleList"),
+
+  peopleHint:
+    document.getElementById("peopleHint"),
+
+
+  receiptTitle:
+    document.getElementById("receiptTitle"),
+
+  receiptTotal:
+    document.getElementById("receiptTotal"),
+
+  payerSelect:
+    document.getElementById("payerSelect"),
+
+  splitMode:
+    document.getElementById("splitMode"),
+
+  burdenChecks:
+    document.getElementById("burdenChecks"),
+
+  splitSettings:
+    document.getElementById("splitSettings"),
+
+
+  previewBtn:
+    document.getElementById("previewBtn"),
+
+  cancelEditBtn:
+    document.getElementById("cancelEditBtn"),
+
+  formError:
+    document.getElementById("formError"),
+
+  previewBox:
+    document.getElementById("previewBox"),
+
+  previewSummary:
+    document.getElementById("previewSummary"),
+
+  previewBurdenBody:
+    document.getElementById("previewBurdenBody"),
+
+  registerBtn:
+    document.getElementById("registerBtn"),
+
+  editBadge:
+    document.getElementById("editBadge"),
+
+
+  receiptList:
+    document.getElementById("receiptList"),
+
+  receiptEmpty:
+    document.getElementById("receiptEmpty"),
+
+  receiptCountBadge:
+    document.getElementById("receiptCountBadge"),
+
+
+  finalRemainderPerson:
+    document.getElementById(
+      "finalRemainderPerson"
+    ),
+
+  finalRoundingMode:
+    document.getElementById(
+      "finalRoundingMode"
+    ),
+
+  finalCalcBtn:
+    document.getElementById("finalCalcBtn"),
+
+  finalError:
+    document.getElementById("finalError"),
+
+  finalResult:
+    document.getElementById("finalResult"),
+
+  finalBody:
+    document.getElementById("finalBody"),
+
+  sumReceipts:
+    document.getElementById("sumReceipts"),
+
+  sumPaid:
+    document.getElementById("sumPaid"),
+
+  sumBurden:
+    document.getElementById("sumBurden"),
+
+  settlementList:
+    document.getElementById(
+      "settlementList"
+    ),
+
+  finalCheck:
+    document.getElementById("finalCheck"),
+
+
+  resetAllBtn:
+    document.getElementById("resetAllBtn")
+
+};
+
+
+/* =========================
+   正確な分数計算
+   ========================= */
+
+
+function absBigInt(n) {
+
+  return n < 0n
+    ? -n
+    : n;
+
+}
+
+
+function gcdBigInt(a, b) {
+
+  a = absBigInt(a);
+
+  b = absBigInt(b);
+
+
+  while (b !== 0n) {
+
+    const temp = b;
+
+    b = a % b;
+
+    a = temp;
+
+  }
+
+
+  return a === 0n
+    ? 1n
+    : a;
+
+}
+
+
+function fraction(
+  numerator,
+  denominator = 1n
+) {
+
+  if (denominator === 0n) {
+
+    throw new Error(
+      "0で割ることはできません。"
+    );
+
+  }
+
+
+  if (denominator < 0n) {
+
+    numerator = -numerator;
+
+    denominator = -denominator;
+
+  }
+
+
+  const g =
+    gcdBigInt(
+      numerator,
+      denominator
+    );
+
+
+  return {
+
+    n: numerator / g,
+
+    d: denominator / g
+
+  };
+
+}
+
+
+function addFraction(a, b) {
+
+  return fraction(
+
+    a.n * b.d +
+    b.n * a.d,
+
+    a.d * b.d
+
+  );
+
+}
+
+
+function subtractFraction(a, b) {
+
+  return fraction(
+
+    a.n * b.d -
+    b.n * a.d,
+
+    a.d * b.d
+
+  );
+
+}
+
+
+function multiplyFraction(a, b) {
+
+  return fraction(
+
+    a.n * b.n,
+
+    a.d * b.d
+
+  );
+
+}
+
+
+function divideFraction(a, b) {
+
+  if (b.n === 0n) {
+
+    throw new Error(
+      "0で割ることはできません。"
+    );
+
+  }
+
+
+  return fraction(
+
+    a.n * b.d,
+
+    a.d * b.n
+
+  );
+
+}
+
+
+function compareFraction(a, b) {
+
+  const left =
+    a.n * b.d;
+
+  const right =
+    b.n * a.d;
+
+
+  if (left === right) {
+
+    return 0;
+
+  }
+
+
+  return left < right
+    ? -1
+    : 1;
+
+}
+
+
+function floorFraction(a) {
+
+  if (a.n >= 0n) {
+
+    return a.n / a.d;
+
+  }
+
+
+  return -(
+    (-a.n + a.d - 1n)
+    / a.d
+  );
+
+}
+
+
+/* =========================
+   入力
+   ========================= */
+
+
+function parseYen(
+  value,
+  label
+) {
+
+  const text =
+    String(value)
+      .trim()
+      .replaceAll(",", "");
+
+
+  if (!/^\d+$/.test(text)) {
+
+    throw new Error(
+      label +
+      "は0以上の整数で入力してください。"
+    );
+
+  }
+
+
+  return BigInt(text);
+
+}
+
+
+function parsePositiveYen(
+  value,
+  label
+) {
+
+  const amount =
+    parseYen(
+      value,
+      label
+    );
+
+
+  if (amount <= 0n) {
+
+    throw new Error(
+      label +
+      "は1円以上で入力してください。"
+    );
+
+  }
+
+
+  return amount;
+
+}
+
+
+function parseWeight(
+  value,
+  label
+) {
+
+  const text =
+    String(value).trim();
+
+
+  const match =
+    text.match(
+      /^(\d+)(?:\/(\d+))?$/
+    );
+
+
+  if (!match) {
+
+    throw new Error(
+      label +
+      "は「1」「2」「1/2」のように入力してください。"
+    );
+
+  }
+
+
+  const numerator =
+    BigInt(match[1]);
+
+
+  const denominator =
+    match[2]
+      ? BigInt(match[2])
+      : 1n;
+
+
+  if (denominator === 0n) {
+
+    throw new Error(
+      label +
+      "の分母を0にはできません。"
+    );
+
+  }
+
+
+  return fraction(
+    numerator,
+    denominator
+  );
+
+}
+
+
+/* =========================
+   表示
+   ========================= */
+
+
+function formatInteger(n) {
+
+  const text =
+    n.toString();
+
+
+  const negative =
+    text.startsWith("-");
+
+
+  const digits =
+    negative
+      ? text.slice(1)
+      : text;
+
+
+  const formatted =
+    digits.replace(
+      /\B(?=(\d{3})+(?!\d))/g,
+      ","
+    );
+
+
+  return negative
+    ? "-" + formatted
+    : formatted;
+
+}
+
+
+function formatYen(n) {
+
+  return formatInteger(n)
+    + "円";
+
+}
+
+
+function formatSignedYen(n) {
+
+  if (n > 0n) {
+
+    return "+"
+      + formatYen(n);
+
+  }
+
+
+  if (n < 0n) {
+
+    return "-"
+      + formatYen(-n);
+
+  }
+
+
+  return "0円";
+
+}
+
+
+function formatFractionYen(f) {
+
+  if (f.d === 1n) {
+
+    return formatYen(f.n);
+
+  }
+
+
+  const negative =
+    f.n < 0n;
+
+
+  const n =
+    absBigInt(f.n);
+
+
+  const whole =
+    n / f.d;
+
+
+  const rest =
+    n % f.d;
+
+
+  let body;
+
+
+  if (whole === 0n) {
+
+    body =
+      rest.toString()
+      + "/"
+      + f.d.toString();
+
+  } else {
+
+    body =
+      formatInteger(whole)
+      + " "
+      + rest.toString()
+      + "/"
+      + f.d.toString();
+
+  }
+
+
+  return (
+    negative
+      ? "-"
+      : ""
+  )
+  + body
+  + "円";
+
+}
+
+
+function formatSignedFractionYen(f) {
+
+  if (f.n > 0n) {
+
+    return "+"
+      + formatFractionYen(f);
+
+  }
+
+
+  if (f.n < 0n) {
+
+    return "-"
+      + formatFractionYen(
+          fraction(
+            -f.n,
+            f.d
+          )
+        );
+
+  }
+
+
+  return "0円";
+
+}
+
+
+function escapeHtml(text) {
+
+  return String(text)
+
+    .replaceAll(
+      "&",
+      "&amp;"
+    )
+
+    .replaceAll(
+      "<",
+      "&lt;"
+    )
+
+    .replaceAll(
+      ">",
+      "&gt;"
+    )
+
+    .replaceAll(
+      '"',
+      "&quot;"
+    )
+
+    .replaceAll(
+      "'",
+      "&#039;"
+    );
+
+}
+
+
+/* =========================
+   保存
+   ========================= */
+
+
+function saveData() {
+
+  const data = {
+
+    people:
+      state.people,
+
+    receipts:
+      state.receipts,
+
+    finalRemainder:
+      el.finalRemainderPerson.value,
+
+    finalRounding:
+      el.finalRoundingMode.value
+
+  };
+
+
+  localStorage.setItem(
+
+    STORAGE_KEY,
+
+    JSON.stringify(data)
+
+  );
+
+}
+
+
+function loadData() {
+
+  const raw =
+    localStorage.getItem(
+      STORAGE_KEY
+    );
+
+
+  if (!raw) {
+
+    return;
+
+  }
+
+
+  try {
+
+    const data =
+      JSON.parse(raw);
+
+
+    if (
+      Array.isArray(
+        data.people
+      )
+    ) {
+
+      state.people =
+        data.people
+          .filter(
+            name =>
+              typeof name
+              === "string"
+          )
+          .map(
+            name =>
+              name.trim()
+          )
+          .filter(Boolean);
+
     }
 
-    function gcdBigInt(a, b) {
-      a = absBigInt(a);
-      b = absBigInt(b);
 
-      while (b !== 0n) {
-        const temp = b;
-        b = a % b;
-        a = temp;
-      }
+    if (
+      Array.isArray(
+        data.receipts
+      )
+    ) {
 
-      return a === 0n ? 1n : a;
+      state.receipts =
+        data.receipts;
+
     }
 
-    function makeFraction(numerator, denominator = 1n) {
-      if (denominator === 0n) {
-        throw new Error("0で割ることはできません。");
-      }
 
-      if (denominator < 0n) {
-        numerator = -numerator;
-        denominator = -denominator;
-      }
+    state.finalRemainder =
+      typeof data.finalRemainder
+      === "string"
 
-      const g = gcdBigInt(numerator, denominator);
+        ? data.finalRemainder
 
-      return {
-        n: numerator / g,
-        d: denominator / g
-      };
-    }
+        : "";
 
-    function addFraction(a, b) {
-      return makeFraction(
-        a.n * b.d + b.n * a.d,
-        a.d * b.d
+
+    state.finalRounding =
+      [
+        "yen",
+        "hundred"
+      ].includes(
+        data.finalRounding
+      )
+
+        ? data.finalRounding
+
+        : "yen";
+
+
+  } catch (error) {
+
+    console.warn(
+      "保存データを読み込めませんでした。",
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================
+   参加者
+   ========================= */
+
+
+function addPerson() {
+
+  hideFormError();
+
+
+  const name =
+    el.nameInput.value
+      .trim()
+      .replace(
+        /\s+/g,
+        " "
       );
-    }
 
-    function subFraction(a, b) {
-      return makeFraction(
-        a.n * b.d - b.n * a.d,
-        a.d * b.d
+
+  if (!name) {
+
+    return;
+
+  }
+
+
+  if (
+    state.people.includes(
+      name
+    )
+  ) {
+
+    showFormError(
+      "同じ名前の参加者がすでにいます。"
+    );
+
+    return;
+
+  }
+
+
+  state.people.push(name);
+
+
+  el.nameInput.value = "";
+
+
+  renderPeople();
+
+  renderPeopleSelects();
+
+  renderBurdenChecks();
+
+  renderSplitSettings();
+
+  saveData();
+
+}
+
+
+function removePerson(name) {
+
+  const used =
+    state.receipts.some(
+
+      receipt =>
+
+        receipt.payer
+        === name
+
+        ||
+
+        receipt.burdeners
+          .includes(name)
+
+    );
+
+
+  if (used) {
+
+    alert(
+      "この参加者は登録済み会計で使われています。先に該当会計を編集または削除してください。"
+    );
+
+    return;
+
+  }
+
+
+  state.people =
+    state.people.filter(
+
+      person =>
+        person !== name
+
+    );
+
+
+  renderPeople();
+
+  renderPeopleSelects();
+
+  renderBurdenChecks();
+
+  renderSplitSettings();
+
+  hidePreview();
+
+  hideFinalResult();
+
+  saveData();
+
+}
+
+
+function renderPeople() {
+
+  el.peopleList.innerHTML =
+    "";
+
+
+  for (
+    const name
+    of state.people
+  ) {
+
+    const chip =
+      document.createElement(
+        "span"
       );
-    }
 
-    function mulFraction(a, b) {
-      return makeFraction(
-        a.n * b.n,
-        a.d * b.d
-      );
-    }
 
-    function divFraction(a, b) {
-      if (b.n === 0n) {
-        throw new Error("0で割ることはできません。");
-      }
+    chip.className =
+      "chip";
 
-      return makeFraction(
-        a.n * b.d,
-        a.d * b.n
-      );
-    }
 
-    function compareFraction(a, b) {
-      const left = a.n * b.d;
-      const right = b.n * a.d;
-
-      if (left === right) {
-        return 0;
-      }
-
-      return left < right ? -1 : 1;
-    }
-
-    function floorFraction(a) {
-      if (a.n >= 0n) {
-        return a.n / a.d;
-      }
-
-      return -((-a.n + a.d - 1n) / a.d);
-    }
-
-    function parseYenInput(value, label) {
-      const text = String(value)
-        .trim()
-        .replaceAll(",", "");
-
-      if (!/^\d+$/.test(text)) {
-        throw new Error(
-          label + "は0以上の整数で入力してください。"
-        );
-      }
-
-      return BigInt(text);
-    }
-
-    function parsePositiveTotal(value) {
-      const total = parseYenInput(
-        value,
-        "合計金額"
+    const text =
+      document.createElement(
+        "span"
       );
 
-      if (total <= 0n) {
-        throw new Error(
-          "合計金額を1円以上で入力してください。"
-        );
-      }
 
-      return total;
-    }
+    text.textContent =
+      name;
 
-    function parseWeight(value, label) {
-      const text = String(value).trim();
 
-      if (text === "") {
-        throw new Error(
-          label + "を入力してください。"
-        );
-      }
-
-      const match = text.match(
-        /^(\d+)(?:\/(\d+))?$/
+    const button =
+      document.createElement(
+        "button"
       );
 
-      if (!match) {
-        throw new Error(
-          label +
-          "は「1」「2」「1/2」のように入力してください。"
-        );
-      }
 
-      const n = BigInt(match[1]);
-      const d = match[2]
-        ? BigInt(match[2])
-        : 1n;
+    button.type =
+      "button";
 
-      if (d === 0n) {
-        throw new Error(
-          label + "の分母を0にはできません。"
-        );
-      }
 
-      return makeFraction(n, d);
-    }
+    button.textContent =
+      "×";
 
-    function formatYen(amount) {
-      return formatInteger(amount) + "円";
-    }
 
-    function formatInteger(amount) {
-      const text = amount.toString();
+    button.setAttribute(
+      "aria-label",
+      name + "を削除"
+    );
 
-      const negative =
-        text.startsWith("-");
 
-      const digits =
-        negative
-          ? text.slice(1)
-          : text;
+    button.addEventListener(
 
-      const formatted =
-        digits.replace(
-          /\B(?=(\d{3})+(?!\d))/g,
-          ","
-        );
+      "click",
 
-      return negative
-        ? "-" + formatted
-        : formatted;
-    }
+      () =>
+        removePerson(name)
 
-    function formatFractionYen(fraction) {
-      if (fraction.d === 1n) {
-        return formatYen(fraction.n);
-      }
+    );
 
-      const negative =
-        fraction.n < 0n;
 
-      const n =
-        absBigInt(fraction.n);
+    chip.appendChild(text);
 
-      const whole =
-        n / fraction.d;
+    chip.appendChild(button);
 
-      const rest =
-        n % fraction.d;
 
-      let body = "";
+    el.peopleList
+      .appendChild(chip);
 
-      if (whole === 0n) {
-        body =
-          rest.toString() +
-          "/" +
-          fraction.d.toString();
-      } else {
-        body =
-          formatInteger(whole) +
-          " " +
-          rest.toString() +
-          "/" +
-          fraction.d.toString();
-      }
+  }
 
-      return (
-        negative ? "-" : ""
-      ) + body + "円";
-    }
 
-    function formatSignedYen(amount) {
-      if (amount > 0n) {
-        return "+" + formatYen(amount);
-      }
+  el.peopleHint
+    .classList
+    .toggle(
+      "hidden",
+      state.people.length > 0
+    );
 
-      if (amount < 0n) {
-        return "-" + formatYen(-amount);
-      }
+}
 
-      return "0円";
-    }
 
-    function formatSignedFractionYen(fraction) {
-      if (fraction.n > 0n) {
-        return "+" +
-          formatFractionYen(fraction);
-      }
+/* =========================
+   名前セレクト
+   ========================= */
 
-      if (fraction.n < 0n) {
-        return "-" +
-          formatFractionYen(
-            makeFraction(
-              -fraction.n,
-              fraction.d
-            )
-          );
-      }
 
-      return "0円";
-    }
+function fillPeopleSelect(
+  select,
+  selected
+) {
 
-    function saveState() {
-      const data = {
-        people: state.people,
-        total: el.totalInput.value,
-        payer: el.payerSelect.value,
-        remainder: el.remainderSelect.value,
-        splitMode: el.splitMode.value,
-        roundingMode: el.roundingMode.value,
-        ratios: state.ratios,
-        fractions: state.fractions,
-        fixedAmounts: state.fixedAmounts,
-        restFlags: state.restFlags
-      };
+  select.innerHTML =
+    '<option value="">選択してください</option>';
 
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(data)
+
+  for (
+    const name
+    of state.people
+  ) {
+
+    const option =
+      document.createElement(
+        "option"
       );
+
+
+    option.value =
+      name;
+
+
+    option.textContent =
+      name;
+
+
+    select.appendChild(
+      option
+    );
+
+  }
+
+
+  if (
+    state.people.includes(
+      selected
+    )
+  ) {
+
+    select.value =
+      selected;
+
+  }
+
+}
+
+
+function renderPeopleSelects() {
+
+  const currentPayer =
+    el.payerSelect.value;
+
+
+  fillPeopleSelect(
+    el.payerSelect,
+    currentPayer
+  );
+
+
+  fillPeopleSelect(
+    el.finalRemainderPerson,
+    state.finalRemainder
+  );
+
+
+  if (
+    !el.finalRemainderPerson.value
+    &&
+    state.people.length > 0
+  ) {
+
+    el.finalRemainderPerson.value =
+      state.people[0];
+
+
+    state.finalRemainder =
+      state.people[0];
+
+  }
+
+}
+
+
+/* =========================
+   負担者
+   ========================= */
+
+
+function selectedBurdeners() {
+
+  return [
+
+    ...el.burdenChecks
+      .querySelectorAll(
+        'input[type="checkbox"]:checked'
+      )
+
+  ].map(
+    checkbox =>
+      checkbox.value
+  );
+
+}
+
+
+function renderBurdenChecks(
+  selected = null
+) {
+
+  let keep;
+
+
+  if (selected === null) {
+
+    keep =
+      selectedBurdeners();
+
+  } else {
+
+    keep =
+      selected;
+
+  }
+
+
+  el.burdenChecks.innerHTML =
+    "";
+
+
+  for (
+    const name
+    of state.people
+  ) {
+
+    const label =
+      document.createElement(
+        "label"
+      );
+
+
+    label.className =
+      "check";
+
+
+    const checkbox =
+      document.createElement(
+        "input"
+      );
+
+
+    checkbox.type =
+      "checkbox";
+
+
+    checkbox.value =
+      name;
+
+
+    if (selected === null) {
+
+      checkbox.checked =
+        keep.length > 0
+
+          ? keep.includes(name)
+
+          : true;
+
+    } else {
+
+      checkbox.checked =
+        keep.includes(name);
+
     }
 
-    function loadState() {
-      const raw =
-        localStorage.getItem(
-          STORAGE_KEY
-        );
 
-      if (!raw) {
-        return;
+    const text =
+      document.createElement(
+        "span"
+      );
+
+
+    text.textContent =
+      name;
+
+
+    checkbox.addEventListener(
+
+      "change",
+
+      () => {
+
+        renderSplitSettings();
+
+        hidePreview();
+
       }
 
-      try {
-        const data =
-          JSON.parse(raw);
+    );
 
-        if (Array.isArray(data.people)) {
-          state.people =
-            data.people
-              .filter(
-                name =>
-                  typeof name === "string"
-              )
-              .map(
-                name =>
-                  name.trim()
-              )
-              .filter(Boolean);
-        }
 
-        state.total =
-          typeof data.total === "string"
-            ? data.total
-            : "";
+    label.appendChild(
+      checkbox
+    );
 
-        state.payer =
-          typeof data.payer === "string"
-            ? data.payer
-            : "";
+    label.appendChild(
+      text
+    );
 
-        state.remainder =
-          typeof data.remainder === "string"
-            ? data.remainder
-            : "";
 
-        state.splitMode =
-          [
-            "equal",
-            "ratio",
-            "fraction",
-            "fixed"
-          ].includes(data.splitMode)
-            ? data.splitMode
-            : "equal";
+    el.burdenChecks
+      .appendChild(label);
 
-        state.roundingMode =
-          [
-            "yen",
-            "hundred"
-          ].includes(data.roundingMode)
-            ? data.roundingMode
-            : "yen";
+  }
 
-        state.ratios =
-          data.ratios &&
-          typeof data.ratios === "object"
-            ? data.ratios
-            : {};
+}
 
-        state.fractions =
-          data.fractions &&
-          typeof data.fractions === "object"
-            ? data.fractions
-            : {};
 
-        state.fixedAmounts =
-          data.fixedAmounts &&
-          typeof data.fixedAmounts === "object"
-            ? data.fixedAmounts
-            : {};
+/* =========================
+   負担設定UI
+   ========================= */
 
-        state.restFlags =
-          data.restFlags &&
-          typeof data.restFlags === "object"
-            ? data.restFlags
-            : {};
 
-      } catch (error) {
-        console.warn(
-          "保存データを読み込めませんでした。",
-          error
-        );
-      }
-    }
+function currentSettings() {
 
-    function normalizeName(name) {
-      return name
-        .trim()
-        .replace(/\s+/g, " ");
-    }
+  const result = {
 
-    function addPerson() {
-      hideError();
+    ratio: {},
+
+    fraction: {},
+
+    fixed: {},
+
+    rest: {}
+
+  };
+
+
+  const inputs =
+    el.splitSettings
+      .querySelectorAll(
+        "[data-name]"
+      );
+
+
+  inputs.forEach(
+    input => {
 
       const name =
-        normalizeName(
-          el.nameInput.value
-        );
+        input.dataset.name;
 
-      if (!name) {
-        return;
-      }
 
-      if (
-        state.people.includes(name)
-      ) {
-        showError(
-          "同じ名前の参加者がすでにいます。"
-        );
-        return;
-      }
+      const kind =
+        input.dataset.kind;
 
-      state.people.push(name);
 
       if (
-        !(name in state.ratios)
+        kind === "ratio"
       ) {
-        state.ratios[name] = "1";
+
+        result.ratio[name] =
+          input.value;
+
       }
+
 
       if (
-        !(name in state.fractions)
+        kind === "fraction"
       ) {
-        state.fractions[name] = "";
+
+        result.fraction[name] =
+          input.value;
+
       }
+
 
       if (
-        !(name in state.fixedAmounts)
+        kind === "fixed"
       ) {
-        state.fixedAmounts[name] = "0";
+
+        result.fixed[name] =
+          input.value;
+
       }
+
 
       if (
-        !(name in state.restFlags)
+        kind === "rest"
       ) {
-        state.restFlags[name] = true;
+
+        result.rest[name] =
+          input.checked;
+
       }
 
-      if (
-        !el.remainderSelect.value &&
-        state.people.length === 1
-      ) {
-        state.remainder = name;
-      }
-
-      el.nameInput.value = "";
-
-      renderAll();
-      hideResult();
-      saveState();
     }
+  );
 
-    function removePerson(name) {
-      state.people =
-        state.people.filter(
-          person =>
-            person !== name
-        );
 
-      delete state.ratios[name];
-      delete state.fractions[name];
-      delete state.fixedAmounts[name];
-      delete state.restFlags[name];
+  return result;
 
-      if (
-        state.payer === name
-      ) {
-        state.payer = "";
-      }
+}
 
-      if (
-        state.remainder === name
-      ) {
-        state.remainder =
-          state.people[0] || "";
-      }
 
-      renderAll();
-      hideResult();
-      saveState();
-    }
+function renderSplitSettings(
+  prefill = null
+) {
 
-    function renderPeople() {
-      el.peopleList.innerHTML = "";
+  const burdeners =
+    selectedBurdeners();
 
-      for (
-        const name
-        of state.people
-      ) {
-        const chip =
-          document.createElement("div");
 
-        chip.className =
-          "person-chip";
+  const mode =
+    el.splitMode.value;
 
-        const text =
-          document.createElement("span");
 
-        text.textContent = name;
+  const cache =
+    prefill
+    ||
+    currentSettings();
 
-        const remove =
-          document.createElement("button");
 
-        remove.type = "button";
-        remove.textContent = "×";
+  el.splitSettings.innerHTML =
+    "";
 
-        remove.setAttribute(
-          "aria-label",
-          name + "を削除"
-        );
 
-        remove.addEventListener(
-          "click",
-          () => removePerson(name)
-        );
+  if (
+    burdeners.length === 0
+  ) {
 
-        chip.appendChild(text);
-        chip.appendChild(remove);
+    el.splitSettings.innerHTML =
+      '<p class="hint">負担者を1人以上選んでください。</p>';
 
-        el.peopleList.appendChild(
-          chip
-        );
-      }
+    return;
 
-      el.peopleHint
-        .classList
-        .toggle(
-          "hidden",
-          state.people.length > 0
-        );
-    }
+  }
 
-    function buildPeopleSelect(
-      select,
-      selectedValue
+
+  if (
+    mode === "equal"
+  ) {
+
+    el.splitSettings.innerHTML =
+      '<p class="hint">選択した負担者で均等に分けます。</p>';
+
+    return;
+
+  }
+
+
+  for (
+    const name
+    of burdeners
+  ) {
+
+
+    if (
+      mode === "ratio"
+      ||
+      mode === "fraction"
     ) {
-      select.innerHTML = "";
 
-      const empty =
+      const row =
         document.createElement(
-          "option"
+          "div"
         );
 
-      empty.value = "";
-      empty.textContent =
-        "選択してください";
-
-      select.appendChild(empty);
-
-      for (
-        const name
-        of state.people
-      ) {
-        const option =
-          document.createElement(
-            "option"
-          );
-
-        option.value = name;
-        option.textContent = name;
-
-        select.appendChild(option);
-      }
-
-      if (
-        state.people.includes(
-          selectedValue
-        )
-      ) {
-        select.value =
-          selectedValue;
-      }
-    }
-
-    function renderSelects() {
-      buildPeopleSelect(
-        el.payerSelect,
-        state.payer
-      );
-
-      buildPeopleSelect(
-        el.remainderSelect,
-        state.remainder
-      );
-
-      if (
-        !el.remainderSelect.value &&
-        state.people.length > 0
-      ) {
-        el.remainderSelect.value =
-          state.people[0];
-
-        state.remainder =
-          state.people[0];
-      }
-    }
-
-    function createSettingRow(name) {
-      const row =
-        document.createElement("div");
 
       row.className =
         "setting-row";
 
+
       const person =
-        document.createElement("div");
+        document.createElement(
+          "div"
+        );
+
 
       person.className =
         "setting-name";
 
-      person.textContent = name;
 
-      row.appendChild(person);
+      person.textContent =
+        name;
 
-      return row;
-    }
 
-    function renderSplitSettings() {
-      el.splitSettings.innerHTML = "";
+      const input =
+        document.createElement(
+          "input"
+        );
 
-      const mode =
-        el.splitMode.value;
 
-      const labels = {
-        equal: "均等割り",
-        ratio: "比率",
-        fraction: "分数",
-        fixed: "固定額 + 残り"
-      };
+      input.type =
+        "text";
 
-      el.modeBadge.textContent =
-        labels[mode];
+
+      input.inputMode =
+        "numeric";
+
+
+      input.dataset.name =
+        name;
+
+
+      input.dataset.kind =
+        mode;
+
 
       if (
-        state.people.length === 0
+        mode === "ratio"
       ) {
-        const p =
-          document.createElement("p");
 
-        p.className = "hint";
+        input.placeholder =
+          "例：1";
 
-        p.textContent =
-          "参加者を追加すると設定欄が表示されます。";
 
-        el.splitSettings.appendChild(p);
+        input.value =
+          cache.ratio?.[name]
+          ?? "1";
 
-        return;
+      } else {
+
+        input.placeholder =
+          "例：1/3";
+
+
+        input.value =
+          cache.fraction?.[name]
+          ?? "";
+
       }
 
-      if (mode === "equal") {
-        const p =
-          document.createElement("p");
 
-        p.className = "hint";
+      input.addEventListener(
 
-        p.textContent =
-          "参加者全員で均等に分けます。";
+        "input",
 
-        el.splitSettings.appendChild(p);
+        hidePreview
 
-        return;
-      }
+      );
 
-      if (mode === "ratio") {
-        for (
-          const name
-          of state.people
-        ) {
-          const row =
-            createSettingRow(name);
 
-          const input =
-            document.createElement("input");
+      row.appendChild(
+        person
+      );
 
-          input.type = "text";
-          input.inputMode = "numeric";
-          input.placeholder = "例：1";
 
-          input.value =
-            state.ratios[name]
-            ?? "1";
+      row.appendChild(
+        input
+      );
 
-          input.setAttribute(
-            "aria-label",
-            name + "の比率"
-          );
 
-          input.addEventListener(
-            "input",
-            () => {
-              state.ratios[name] =
-                input.value;
+      el.splitSettings
+        .appendChild(row);
 
-              saveState();
-            }
-          );
-
-          row.appendChild(input);
-
-          el.splitSettings.appendChild(
-            row
-          );
-        }
-
-        const note =
-          document.createElement("p");
-
-        note.className =
-          "small-note";
-
-        note.textContent =
-          "例：1 : 2 : 3。比率には 1/2 のような分数も入力できます。0は負担なしです。";
-
-        el.splitSettings.appendChild(
-          note
-        );
-
-        return;
-      }
-
-      if (mode === "fraction") {
-        for (
-          const name
-          of state.people
-        ) {
-          const row =
-            createSettingRow(name);
-
-          const input =
-            document.createElement("input");
-
-          input.type = "text";
-          input.inputMode = "numeric";
-          input.placeholder = "例：1/3";
-
-          input.value =
-            state.fractions[name]
-            ?? "";
-
-          input.setAttribute(
-            "aria-label",
-            name + "の分数"
-          );
-
-          input.addEventListener(
-            "input",
-            () => {
-              state.fractions[name] =
-                input.value;
-
-              saveState();
-            }
-          );
-
-          row.appendChild(input);
-
-          el.splitSettings.appendChild(
-            row
-          );
-        }
-
-        const note =
-          document.createElement("p");
-
-        note.className =
-          "small-note";
-
-        note.textContent =
-          "全員の分数の合計が1になるように入力してください。例：1/3、2/3。";
-
-        el.splitSettings.appendChild(
-          note
-        );
-
-        return;
-      }
-
-      if (mode === "fixed") {
-        for (
-          const name
-          of state.people
-        ) {
-          const row =
-            document.createElement(
-              "div"
-            );
-
-          row.className =
-            "setting-row fixed-row";
-
-          const person =
-            document.createElement(
-              "div"
-            );
-
-          person.className =
-            "setting-name";
-
-          person.textContent = name;
-
-          const money =
-            document.createElement(
-              "div"
-            );
-
-          money.className =
-            "money-wrap";
-
-          const input =
-            document.createElement(
-              "input"
-            );
-
-          input.type = "text";
-          input.inputMode = "numeric";
-          input.placeholder = "0";
-
-          input.value =
-            state.fixedAmounts[name]
-            ?? "0";
-
-          input.setAttribute(
-            "aria-label",
-            name + "の固定額"
-          );
-
-          const yen =
-            document.createElement(
-              "span"
-            );
-
-          yen.textContent = "円";
-
-          input.addEventListener(
-            "input",
-            () => {
-              state.fixedAmounts[name] =
-                input.value;
-
-              saveState();
-            }
-          );
-
-          money.appendChild(input);
-          money.appendChild(yen);
-
-          const checkLabel =
-            document.createElement(
-              "label"
-            );
-
-          checkLabel.className =
-            "checkbox-label";
-
-          const checkbox =
-            document.createElement(
-              "input"
-            );
-
-          checkbox.type =
-            "checkbox";
-
-          checkbox.checked =
-            state.restFlags[name]
-            ?? true;
-
-          const checkText =
-            document.createElement(
-              "span"
-            );
-
-          checkText.textContent =
-            "残りも分ける";
-
-          checkbox.addEventListener(
-            "change",
-            () => {
-              state.restFlags[name] =
-                checkbox.checked;
-
-              saveState();
-            }
-          );
-
-          checkLabel.appendChild(
-            checkbox
-          );
-
-          checkLabel.appendChild(
-            checkText
-          );
-
-          row.appendChild(person);
-          row.appendChild(money);
-          row.appendChild(
-            checkLabel
-          );
-
-          el.splitSettings.appendChild(
-            row
-          );
-        }
-
-        const note =
-          document.createElement("p");
-
-        note.className =
-          "small-note";
-
-        note.textContent =
-          "固定額を先に確定し、残額を「残りも分ける」にチェックした人だけで均等に分けます。";
-
-        el.splitSettings.appendChild(
-          note
-        );
-      }
     }
 
-    function calculateIdealShares(total) {
-      const mode =
-        el.splitMode.value;
 
-      const shares = {};
+    if (
+      mode === "fixed"
+    ) {
 
-      if (mode === "equal") {
-        const count =
-          BigInt(
-            state.people.length
+      const row =
+        document.createElement(
+          "div"
+        );
+
+
+      row.className =
+        "setting-row fixed-row";
+
+
+      const person =
+        document.createElement(
+          "div"
+        );
+
+
+      person.className =
+        "setting-name";
+
+
+      person.textContent =
+        name;
+
+
+      const money =
+        document.createElement(
+          "div"
+        );
+
+
+      money.className =
+        "money";
+
+
+      const input =
+        document.createElement(
+          "input"
+        );
+
+
+      input.type =
+        "text";
+
+
+      input.inputMode =
+        "numeric";
+
+
+      input.placeholder =
+        "0";
+
+
+      input.dataset.name =
+        name;
+
+
+      input.dataset.kind =
+        "fixed";
+
+
+      input.value =
+        cache.fixed?.[name]
+        ?? "0";
+
+
+      const yen =
+        document.createElement(
+          "span"
+        );
+
+
+      yen.textContent =
+        "円";
+
+
+      money.appendChild(
+        input
+      );
+
+
+      money.appendChild(
+        yen
+      );
+
+
+      const checkLabel =
+        document.createElement(
+          "label"
+        );
+
+
+      checkLabel.className =
+        "inline-check";
+
+
+      const checkbox =
+        document.createElement(
+          "input"
+        );
+
+
+      checkbox.type =
+        "checkbox";
+
+
+      checkbox.dataset.name =
+        name;
+
+
+      checkbox.dataset.kind =
+        "rest";
+
+
+      checkbox.checked =
+        cache.rest?.[name]
+        ?? true;
+
+
+      const checkText =
+        document.createElement(
+          "span"
+        );
+
+
+      checkText.textContent =
+        "残りも分ける";
+
+
+      checkLabel.appendChild(
+        checkbox
+      );
+
+
+      checkLabel.appendChild(
+        checkText
+      );
+
+
+      input.addEventListener(
+        "input",
+        hidePreview
+      );
+
+
+      checkbox.addEventListener(
+        "change",
+        hidePreview
+      );
+
+
+      row.appendChild(
+        person
+      );
+
+
+      row.appendChild(
+        money
+      );
+
+
+      row.appendChild(
+        checkLabel
+      );
+
+
+      el.splitSettings
+        .appendChild(row);
+
+    }
+
+  }
+
+
+  const note =
+    document.createElement(
+      "p"
+    );
+
+
+  note.className =
+    "small";
+
+
+  if (
+    mode === "ratio"
+  ) {
+
+    note.textContent =
+      "例：A=1、B=2、C=3。0は負担なしです。";
+
+  }
+
+
+  if (
+    mode === "fraction"
+  ) {
+
+    note.textContent =
+      "全員の分数の合計が1になるように入力してください。例：1/3、2/3。";
+
+  }
+
+
+  if (
+    mode === "fixed"
+  ) {
+
+    note.textContent =
+      "固定額を先に引き、残額を「残りも分ける」にチェックした人だけで均等に分けます。";
+
+  }
+
+
+  el.splitSettings
+    .appendChild(note);
+
+}
+
+
+/* =========================
+   会計情報取得
+   ========================= */
+
+
+function collectReceiptForm() {
+
+  if (
+    state.people.length === 0
+  ) {
+
+    throw new Error(
+      "参加者を追加してください。"
+    );
+
+  }
+
+
+  const total =
+    parsePositiveYen(
+      el.receiptTotal.value,
+      "合計金額"
+    );
+
+
+  const payer =
+    el.payerSelect.value;
+
+
+  if (
+    !state.people.includes(
+      payer
+    )
+  ) {
+
+    throw new Error(
+      "支払者を選んでください。"
+    );
+
+  }
+
+
+  const burdeners =
+    selectedBurdeners();
+
+
+  if (
+    burdeners.length === 0
+  ) {
+
+    throw new Error(
+      "負担者を1人以上選んでください。"
+    );
+
+  }
+
+
+  const mode =
+    el.splitMode.value;
+
+
+  const settings = {};
+
+
+  if (
+    mode === "ratio"
+  ) {
+
+    settings.weights = {};
+
+
+    let totalWeight =
+      fraction(0n);
+
+
+    const inputs =
+      el.splitSettings
+        .querySelectorAll(
+          '[data-kind="ratio"]'
+        );
+
+
+    inputs.forEach(
+      input => {
+
+        const name =
+          input.dataset.name;
+
+
+        const f =
+          parseWeight(
+            input.value,
+            name + "さんの比率"
           );
 
-        for (
-          const name
-          of state.people
-        ) {
-          shares[name] =
-            makeFraction(
-              total,
-              count
-            );
-        }
 
-        return shares;
+        settings.weights[name] =
+          input.value;
+
+
+        totalWeight =
+          addFraction(
+            totalWeight,
+            f
+          );
+
       }
+    );
 
-      if (mode === "ratio") {
-        const weights = {};
 
-        let weightTotal =
-          makeFraction(0n);
-
-        for (
-          const name
-          of state.people
-        ) {
-          const weight =
-            parseWeight(
-              state.ratios[name]
-              ?? "",
-              name + "さんの比率"
-            );
-
-          weights[name] =
-            weight;
-
-          weightTotal =
-            addFraction(
-              weightTotal,
-              weight
-            );
-        }
-
-        if (
-          weightTotal.n === 0n
-        ) {
-          throw new Error(
-            "比率の合計を0より大きくしてください。"
-          );
-        }
-
-        for (
-          const name
-          of state.people
-        ) {
-          const normalized =
-            divFraction(
-              weights[name],
-              weightTotal
-            );
-
-          shares[name] =
-            mulFraction(
-              makeFraction(total),
-              normalized
-            );
-        }
-
-        return shares;
-      }
-
-      if (mode === "fraction") {
-        let fractionTotal =
-          makeFraction(0n);
-
-        for (
-          const name
-          of state.people
-        ) {
-          const fraction =
-            parseWeight(
-              state.fractions[name]
-              ?? "",
-              name + "さんの分数"
-            );
-
-          shares[name] =
-            mulFraction(
-              makeFraction(total),
-              fraction
-            );
-
-          fractionTotal =
-            addFraction(
-              fractionTotal,
-              fraction
-            );
-        }
-
-        if (
-          compareFraction(
-            fractionTotal,
-            makeFraction(1n)
-          ) !== 0
-        ) {
-          throw new Error(
-            "分数の合計が1になっていません。全員の負担割合の合計を1にしてください。"
-          );
-        }
-
-        return shares;
-      }
-
-      if (mode === "fixed") {
-        let fixedTotal = 0n;
-
-        const fixed = {};
-        const restPeople = [];
-
-        for (
-          const name
-          of state.people
-        ) {
-          const amount =
-            parseYenInput(
-              state.fixedAmounts[name]
-              ?? "0",
-              name + "さんの固定額"
-            );
-
-          fixed[name] = amount;
-
-          fixedTotal += amount;
-
-          if (
-            state.restFlags[name]
-            ?? true
-          ) {
-            restPeople.push(name);
-          }
-        }
-
-        if (
-          fixedTotal > total
-        ) {
-          throw new Error(
-            "固定額の合計が会計金額を超えています。"
-          );
-        }
-
-        const remaining =
-          total - fixedTotal;
-
-        if (
-          remaining > 0n &&
-          restPeople.length === 0
-        ) {
-          throw new Error(
-            "残額があります。「残りも分ける」人を1人以上選んでください。"
-          );
-        }
-
-        for (
-          const name
-          of state.people
-        ) {
-          shares[name] =
-            makeFraction(
-              fixed[name]
-            );
-        }
-
-        if (
-          remaining > 0n
-        ) {
-          const restShare =
-            makeFraction(
-              remaining,
-              BigInt(
-                restPeople.length
-              )
-            );
-
-          for (
-            const name
-            of restPeople
-          ) {
-            shares[name] =
-              addFraction(
-                shares[name],
-                restShare
-              );
-          }
-        }
-
-        return shares;
-      }
+    if (
+      totalWeight.n === 0n
+    ) {
 
       throw new Error(
-        "分け方を認識できません。"
+        "比率の合計を0より大きくしてください。"
       );
+
     }
 
-    function applyRounding(
-      total,
-      idealShares
+  }
+
+
+  if (
+    mode === "fraction"
+  ) {
+
+    settings.weights = {};
+
+
+    let totalFraction =
+      fraction(0n);
+
+
+    const inputs =
+      el.splitSettings
+        .querySelectorAll(
+          '[data-kind="fraction"]'
+        );
+
+
+    inputs.forEach(
+      input => {
+
+        const name =
+          input.dataset.name;
+
+
+        const f =
+          parseWeight(
+            input.value,
+            name + "さんの分数"
+          );
+
+
+        settings.weights[name] =
+          input.value;
+
+
+        totalFraction =
+          addFraction(
+            totalFraction,
+            f
+          );
+
+      }
+    );
+
+
+    if (
+      compareFraction(
+        totalFraction,
+        fraction(1n)
+      ) !== 0
     ) {
-      const remainderPerson =
-        el.remainderSelect.value;
+
+      throw new Error(
+        "分数の合計が1になっていません。"
+      );
+
+    }
+
+  }
+
+
+  if (
+    mode === "fixed"
+  ) {
+
+    settings.fixed = {};
+
+    settings.rest = {};
+
+
+    let fixedTotal =
+      0n;
+
+
+    let restCount =
+      0;
+
+
+    for (
+      const name
+      of burdeners
+    ) {
+
+      const inputs =
+        [
+          ...el.splitSettings
+            .querySelectorAll(
+              "[data-name]"
+            )
+        ];
+
+
+      const fixedInput =
+        inputs.find(
+          input =>
+            input.dataset.name === name
+            &&
+            input.dataset.kind === "fixed"
+        );
+
+
+      const restInput =
+        inputs.find(
+          input =>
+            input.dataset.name === name
+            &&
+            input.dataset.kind === "rest"
+        );
+
+
+      const amount =
+        parseYen(
+          fixedInput
+            ? fixedInput.value
+            : "0",
+
+          name +
+          "さんの固定額"
+        );
+
+
+      settings.fixed[name] =
+        fixedInput
+          ? fixedInput.value
+          : "0";
+
+
+      settings.rest[name] =
+        restInput
+          ? restInput.checked
+          : false;
+
+
+      fixedTotal +=
+        amount;
+
 
       if (
-        !state.people.includes(
-          remainderPerson
-        )
+        settings.rest[name]
       ) {
-        throw new Error(
-          "端数を負担する人を選んでください。"
-        );
+
+        restCount++;
+
       }
 
-      const finalBurden = {};
-      const adjustment = {};
-
-      let othersTotal = 0n;
-
-      for (
-        const name
-        of state.people
-      ) {
-        if (
-          name === remainderPerson
-        ) {
-          continue;
-        }
-
-        let amount =
-          floorFraction(
-            idealShares[name]
-          );
-
-        if (
-          el.roundingMode.value
-          === "hundred"
-        ) {
-          amount =
-            (amount / 100n)
-            * 100n;
-        }
-
-        finalBurden[name] =
-          amount;
-
-        othersTotal += amount;
-      }
-
-      finalBurden[
-        remainderPerson
-      ] =
-        total - othersTotal;
-
-      for (
-        const name
-        of state.people
-      ) {
-        adjustment[name] =
-          subFraction(
-            makeFraction(
-              finalBurden[name]
-            ),
-            idealShares[name]
-          );
-      }
-
-      return {
-        finalBurden,
-        adjustment
-      };
     }
 
-    function calculateTransfers(
+
+    if (
+      fixedTotal > total
+    ) {
+
+      throw new Error(
+        "固定額の合計が会計金額を超えています。"
+      );
+
+    }
+
+
+    if (
+      total - fixedTotal > 0n
+      &&
+      restCount === 0
+    ) {
+
+      throw new Error(
+        "残額を分ける人を1人以上選んでください。"
+      );
+
+    }
+
+  }
+
+
+  const receipt = {
+
+    id:
+      state.editingId,
+
+    title:
+      el.receiptTitle.value.trim(),
+
+    total:
+      total.toString(),
+
+    payer,
+
+    burdeners,
+
+    mode,
+
+    settings
+
+  };
+
+
+  const shares =
+    calculateReceiptShares(
+      receipt
+    );
+
+
+  return {
+
+    receipt,
+
+    shares
+
+  };
+
+}
+
+
+/* =========================
+   各レシートの負担計算
+   ========================= */
+
+
+function calculateReceiptShares(
+  receipt
+) {
+
+  const total =
+    BigInt(
+      receipt.total
+    );
+
+
+  const burdeners =
+    receipt.burdeners;
+
+
+  const shares = {};
+
+
+  for (
+    const person
+    of state.people
+  ) {
+
+    shares[person] =
+      fraction(0n);
+
+  }
+
+
+  if (
+    receipt.mode === "equal"
+  ) {
+
+    const each =
+      fraction(
+
+        total,
+
+        BigInt(
+          burdeners.length
+        )
+
+      );
+
+
+    for (
+      const name
+      of burdeners
+    ) {
+
+      shares[name] =
+        each;
+
+    }
+
+  }
+
+
+  if (
+    receipt.mode === "ratio"
+  ) {
+
+    const weights = {};
+
+
+    let totalWeight =
+      fraction(0n);
+
+
+    for (
+      const name
+      of burdeners
+    ) {
+
+      const f =
+        parseWeight(
+
+          receipt.settings
+            .weights[name],
+
+          name +
+          "さんの比率"
+
+        );
+
+
+      weights[name] =
+        f;
+
+
+      totalWeight =
+        addFraction(
+          totalWeight,
+          f
+        );
+
+    }
+
+
+    if (
+      totalWeight.n === 0n
+    ) {
+
+      throw new Error(
+        "比率の合計が0です。"
+      );
+
+    }
+
+
+    for (
+      const name
+      of burdeners
+    ) {
+
+      const normalized =
+        divideFraction(
+
+          weights[name],
+
+          totalWeight
+
+        );
+
+
+      shares[name] =
+        multiplyFraction(
+
+          fraction(total),
+
+          normalized
+
+        );
+
+    }
+
+  }
+
+
+  if (
+    receipt.mode
+    === "fraction"
+  ) {
+
+    let totalFraction =
+      fraction(0n);
+
+
+    for (
+      const name
+      of burdeners
+    ) {
+
+      const f =
+        parseWeight(
+
+          receipt.settings
+            .weights[name],
+
+          name +
+          "さんの分数"
+
+        );
+
+
+      totalFraction =
+        addFraction(
+          totalFraction,
+          f
+        );
+
+
+      shares[name] =
+        multiplyFraction(
+
+          fraction(total),
+
+          f
+
+        );
+
+    }
+
+
+    if (
+      compareFraction(
+        totalFraction,
+        fraction(1n)
+      ) !== 0
+    ) {
+
+      throw new Error(
+        "分数の合計が1ではありません。"
+      );
+
+    }
+
+  }
+
+
+  if (
+    receipt.mode
+    === "fixed"
+  ) {
+
+    let fixedTotal =
+      0n;
+
+
+    const fixed = {};
+
+    const restPeople =
+      [];
+
+
+    for (
+      const name
+      of burdeners
+    ) {
+
+      fixed[name] =
+        parseYen(
+
+          receipt.settings
+            .fixed[name]
+            ?? "0",
+
+          name +
+          "さんの固定額"
+
+        );
+
+
+      fixedTotal +=
+        fixed[name];
+
+
+      shares[name] =
+        fraction(
+          fixed[name]
+        );
+
+
+      if (
+        receipt.settings
+          .rest[name]
+      ) {
+
+        restPeople.push(
+          name
+        );
+
+      }
+
+    }
+
+
+    if (
+      fixedTotal > total
+    ) {
+
+      throw new Error(
+        "固定額が会計金額を超えています。"
+      );
+
+    }
+
+
+    const remaining =
+      total - fixedTotal;
+
+
+    if (
+      remaining > 0n
+      &&
+      restPeople.length === 0
+    ) {
+
+      throw new Error(
+        "残額を分ける人がいません。"
+      );
+
+    }
+
+
+    if (
+      remaining > 0n
+    ) {
+
+      const each =
+        fraction(
+
+          remaining,
+
+          BigInt(
+            restPeople.length
+          )
+
+        );
+
+
+      for (
+        const name
+        of restPeople
+      ) {
+
+        shares[name] =
+          addFraction(
+
+            shares[name],
+
+            each
+
+          );
+
+      }
+
+    }
+
+  }
+
+
+  return shares;
+
+}
+
+
+/* =========================
+   登録前確認
+   ========================= */
+
+
+function modeLabel(mode) {
+
+  const labels = {
+
+    equal:
+      "均等",
+
+    ratio:
+      "比率",
+
+    fraction:
+      "分数",
+
+    fixed:
+      "固定額＋残り"
+
+  };
+
+
+  return labels[mode]
+    || mode;
+
+}
+
+
+function previewReceipt() {
+
+  hideFormError();
+
+
+  try {
+
+    const result =
+      collectReceiptForm();
+
+
+    state.draft =
+      result.receipt;
+
+
+    const receipt =
+      result.receipt;
+
+
+    const shares =
+      result.shares;
+
+
+    el.previewSummary
+      .innerHTML = "";
+
+
+    const items = [
+
+      [
+        "店名・メモ",
+        receipt.title
+        || "なし"
+      ],
+
+      [
+        "合計",
+        formatYen(
+          BigInt(
+            receipt.total
+          )
+        )
+      ],
+
+      [
+        "支払者",
+        receipt.payer
+      ],
+
+      [
+        "負担者",
+        receipt.burdeners
+          .join("・")
+      ],
+
+      [
+        "分け方",
+        modeLabel(
+          receipt.mode
+        )
+      ]
+
+    ];
+
+
+    for (
+      const item
+      of items
+    ) {
+
+      const box =
+        document.createElement(
+          "div"
+        );
+
+
+      box.className =
+        "preview-item";
+
+
+      const label =
+        document.createElement(
+          "span"
+        );
+
+
+      label.textContent =
+        item[0];
+
+
+      const value =
+        document.createElement(
+          "strong"
+        );
+
+
+      value.textContent =
+        item[1];
+
+
+      box.appendChild(
+        label
+      );
+
+
+      box.appendChild(
+        value
+      );
+
+
+      el.previewSummary
+        .appendChild(box);
+
+    }
+
+
+    el.previewBurdenBody
+      .innerHTML = "";
+
+
+    for (
+      const name
+      of receipt.burdeners
+    ) {
+
+      const tr =
+        document.createElement(
+          "tr"
+        );
+
+
+      const nameCell =
+        document.createElement(
+          "td"
+        );
+
+
+      nameCell.textContent =
+        name;
+
+
+      const amountCell =
+        document.createElement(
+          "td"
+        );
+
+
+      amountCell.textContent =
+        formatFractionYen(
+          shares[name]
+        );
+
+
+      tr.appendChild(
+        nameCell
+      );
+
+
+      tr.appendChild(
+        amountCell
+      );
+
+
+      el.previewBurdenBody
+        .appendChild(tr);
+
+    }
+
+
+    el.registerBtn.textContent =
+      state.editingId
+
+        ? "この内容で更新"
+
+        : "この内容で登録";
+
+
+    el.previewBox
+      .classList
+      .remove(
+        "hidden"
+      );
+
+
+  } catch (error) {
+
+    showFormError(
+      error.message
+    );
+
+  }
+
+}
+
+
+/* =========================
+   登録
+   ========================= */
+
+
+function registerReceipt() {
+
+  hideFormError();
+
+
+  try {
+
+    const result =
+      collectReceiptForm();
+
+
+    const receipt =
+      result.receipt;
+
+
+    if (
+      state.editingId
+    ) {
+
+      receipt.id =
+        state.editingId;
+
+
+      const index =
+        state.receipts
+          .findIndex(
+            item =>
+              item.id
+              === state.editingId
+          );
+
+
+      if (
+        index === -1
+      ) {
+
+        throw new Error(
+          "編集対象が見つかりません。"
+        );
+
+      }
+
+
+      state.receipts[index] =
+        receipt;
+
+    } else {
+
+      receipt.id =
+        nextReceiptId();
+
+
+      state.receipts.push(
+        receipt
+      );
+
+    }
+
+
+    resetReceiptForm();
+
+    renderReceipts();
+
+    hideFinalResult();
+
+    saveData();
+
+
+  } catch (error) {
+
+    showFormError(
+      error.message
+    );
+
+  }
+
+}
+
+
+function nextReceiptId() {
+
+  let max = 0;
+
+
+  for (
+    const receipt
+    of state.receipts
+  ) {
+
+    const match =
+      String(
+        receipt.id
+      ).match(
+        /^R(\d+)$/
+      );
+
+
+    if (match) {
+
+      max =
+        Math.max(
+          max,
+          Number(
+            match[1]
+          )
+        );
+
+    }
+
+  }
+
+
+  return "R"
+    + String(
+      max + 1
+    ).padStart(
+      3,
+      "0"
+    );
+
+}
+
+
+/* =========================
+   入力リセット
+   ========================= */
+
+
+function resetReceiptForm() {
+
+  state.editingId =
+    null;
+
+
+  state.draft =
+    null;
+
+
+  el.editBadge.textContent =
+    "新規";
+
+
+  el.receiptTitle.value =
+    "";
+
+
+  el.receiptTotal.value =
+    "";
+
+
+  el.payerSelect.value =
+    "";
+
+
+  el.splitMode.value =
+    "equal";
+
+
+  renderBurdenChecks(
+    state.people
+  );
+
+
+  renderSplitSettings();
+
+
+  hidePreview();
+
+  hideFormError();
+
+
+  el.cancelEditBtn
+    .classList
+    .add(
+      "hidden"
+    );
+
+}
+
+
+/* =========================
+   編集
+   ========================= */
+
+
+function editReceipt(id) {
+
+  const receipt =
+    state.receipts.find(
+      item =>
+        item.id === id
+    );
+
+
+  if (!receipt) {
+
+    return;
+
+  }
+
+
+  state.editingId =
+    id;
+
+
+  state.draft =
+    null;
+
+
+  el.editBadge.textContent =
+    id + "を編集中";
+
+
+  el.receiptTitle.value =
+    receipt.title
+    || "";
+
+
+  el.receiptTotal.value =
+    receipt.total;
+
+
+  el.payerSelect.value =
+    receipt.payer;
+
+
+  el.splitMode.value =
+    receipt.mode;
+
+
+  renderBurdenChecks(
+    receipt.burdeners
+  );
+
+
+  const prefill = {
+
+    ratio: {},
+
+    fraction: {},
+
+    fixed: {},
+
+    rest: {}
+
+  };
+
+
+  if (
+    receipt.mode === "ratio"
+  ) {
+
+    prefill.ratio =
+      receipt.settings
+        .weights
+      || {};
+
+  }
+
+
+  if (
+    receipt.mode === "fraction"
+  ) {
+
+    prefill.fraction =
+      receipt.settings
+        .weights
+      || {};
+
+  }
+
+
+  if (
+    receipt.mode === "fixed"
+  ) {
+
+    prefill.fixed =
+      receipt.settings
+        .fixed
+      || {};
+
+
+    prefill.rest =
+      receipt.settings
+        .rest
+      || {};
+
+  }
+
+
+  renderSplitSettings(
+    prefill
+  );
+
+
+  el.cancelEditBtn
+    .classList
+    .remove(
+      "hidden"
+    );
+
+
+  hidePreview();
+
+  hideFormError();
+
+
+  window.scrollTo({
+
+    top:
+      el.receiptTitle
+        .getBoundingClientRect()
+        .top
+
+      + window.scrollY
+
+      - 100,
+
+    behavior:
+      "smooth"
+
+  });
+
+}
+
+
+/* =========================
+   削除
+   ========================= */
+
+
+function deleteReceipt(id) {
+
+  const receipt =
+    state.receipts.find(
+      item =>
+        item.id === id
+    );
+
+
+  if (!receipt) {
+
+    return;
+
+  }
+
+
+  const ok =
+    window.confirm(
+      id
+      + " を削除しますか？"
+    );
+
+
+  if (!ok) {
+
+    return;
+
+  }
+
+
+  state.receipts =
+    state.receipts.filter(
+
+      item =>
+        item.id !== id
+
+    );
+
+
+  if (
+    state.editingId
+    === id
+  ) {
+
+    resetReceiptForm();
+
+  }
+
+
+  renderReceipts();
+
+  hideFinalResult();
+
+  saveData();
+
+}
+
+
+/* =========================
+   登録済み表示
+   ========================= */
+
+
+function renderReceipts() {
+
+  el.receiptList
+    .innerHTML = "";
+
+
+  el.receiptCountBadge
+    .textContent =
+      state.receipts.length
+      + "件";
+
+
+  el.receiptEmpty
+    .classList
+    .toggle(
+      "hidden",
+      state.receipts.length > 0
+    );
+
+
+  for (
+    const receipt
+    of state.receipts
+  ) {
+
+    const card =
+      document.createElement(
+        "div"
+      );
+
+
+    card.className =
+      "receipt-card";
+
+
+    const top =
+      document.createElement(
+        "div"
+      );
+
+
+    top.className =
+      "receipt-top";
+
+
+    const left =
+      document.createElement(
+        "div"
+      );
+
+
+    const id =
+      document.createElement(
+        "div"
+      );
+
+
+    id.className =
+      "receipt-id";
+
+
+    id.textContent =
+      receipt.id;
+
+
+    const title =
+      document.createElement(
+        "strong"
+      );
+
+
+    title.textContent =
+      receipt.title
+      || "会計";
+
+
+    left.appendChild(
+      id
+    );
+
+
+    left.appendChild(
+      title
+    );
+
+
+    const total =
+      document.createElement(
+        "strong"
+      );
+
+
+    total.textContent =
+      formatYen(
+        BigInt(
+          receipt.total
+        )
+      );
+
+
+    top.appendChild(
+      left
+    );
+
+
+    top.appendChild(
+      total
+    );
+
+
+    const meta =
+      document.createElement(
+        "div"
+      );
+
+
+    meta.className =
+      "receipt-meta";
+
+
+    const payer =
+      document.createElement(
+        "span"
+      );
+
+
+    payer.textContent =
+      "支払者："
+      + receipt.payer;
+
+
+    const burdeners =
+      document.createElement(
+        "span"
+      );
+
+
+    burdeners.textContent =
+      "負担者："
+      + receipt.burdeners
+          .join("・");
+
+
+    const mode =
+      document.createElement(
+        "span"
+      );
+
+
+    mode.textContent =
+      "分け方："
+      + modeLabel(
+          receipt.mode
+        );
+
+
+    meta.appendChild(
+      payer
+    );
+
+
+    meta.appendChild(
+      burdeners
+    );
+
+
+    meta.appendChild(
+      mode
+    );
+
+
+    const actions =
+      document.createElement(
+        "div"
+      );
+
+
+    actions.className =
+      "receipt-actions";
+
+
+    const editButton =
+      document.createElement(
+        "button"
+      );
+
+
+    editButton.className =
+      "btn ghost";
+
+
+    editButton.type =
+      "button";
+
+
+    editButton.textContent =
+      "編集";
+
+
+    editButton.addEventListener(
+
+      "click",
+
+      () =>
+        editReceipt(
+          receipt.id
+        )
+
+    );
+
+
+    const deleteButton =
+      document.createElement(
+        "button"
+      );
+
+
+    deleteButton.className =
+      "btn danger";
+
+
+    deleteButton.type =
+      "button";
+
+
+    deleteButton.textContent =
+      "削除";
+
+
+    deleteButton.addEventListener(
+
+      "click",
+
+      () =>
+        deleteReceipt(
+          receipt.id
+        )
+
+    );
+
+
+    actions.appendChild(
+      editButton
+    );
+
+
+    actions.appendChild(
+      deleteButton
+    );
+
+
+    card.appendChild(
+      top
+    );
+
+
+    card.appendChild(
+      meta
+    );
+
+
+    card.appendChild(
+      actions
+    );
+
+
+    el.receiptList
+      .appendChild(card);
+
+  }
+
+}
+
+
+/* =========================
+   最終集計
+   ========================= */
+
+
+function calculateFinal() {
+
+  hideFinalError();
+
+  hideFinalResult();
+
+
+  try {
+
+    if (
+      state.receipts.length === 0
+    ) {
+
+      throw new Error(
+        "会計を1件以上登録してください。"
+      );
+
+    }
+
+
+    const remainderPerson =
+      el.finalRemainderPerson
+        .value;
+
+
+    if (
+      !state.people.includes(
+        remainderPerson
+      )
+    ) {
+
+      throw new Error(
+        "最終端数を負担する人を選んでください。"
+      );
+
+    }
+
+
+    const ideal = {};
+
+    const paid = {};
+
+
+    for (
+      const person
+      of state.people
+    ) {
+
+      ideal[person] =
+        fraction(0n);
+
+
+      paid[person] =
+        0n;
+
+    }
+
+
+    let allReceiptTotal =
+      0n;
+
+
+    for (
+      const receipt
+      of state.receipts
+    ) {
+
+      const receiptTotal =
+        BigInt(
+          receipt.total
+        );
+
+
+      allReceiptTotal +=
+        receiptTotal;
+
+
+      if (
+        !(receipt.payer in paid)
+      ) {
+
+        throw new Error(
+          receipt.id
+          + " の支払者が現在の参加者にいません。"
+        );
+
+      }
+
+
+      paid[
+        receipt.payer
+      ] +=
+        receiptTotal;
+
+
+      const shares =
+        calculateReceiptShares(
+          receipt
+        );
+
+
+      for (
+        const person
+        of state.people
+      ) {
+
+        ideal[person] =
+          addFraction(
+
+            ideal[person],
+
+            shares[person]
+            || fraction(0n)
+
+          );
+
+      }
+
+    }
+
+
+    const finalBurden = {};
+
+    const adjustment = {};
+
+
+    let othersTotal =
+      0n;
+
+
+    for (
+      const person
+      of state.people
+    ) {
+
+      if (
+        person
+        === remainderPerson
+      ) {
+
+        continue;
+
+      }
+
+
+      let amount =
+        floorFraction(
+          ideal[person]
+        );
+
+
+      if (
+        el.finalRoundingMode
+          .value
+        === "hundred"
+      ) {
+
+        amount =
+          (amount / 100n)
+          * 100n;
+
+      }
+
+
+      finalBurden[person] =
+        amount;
+
+
+      othersTotal +=
+        amount;
+
+    }
+
+
+    finalBurden[
+      remainderPerson
+    ] =
+      allReceiptTotal
+      - othersTotal;
+
+
+    for (
+      const person
+      of state.people
+    ) {
+
+      adjustment[person] =
+        subtractFraction(
+
+          fraction(
+            finalBurden[person]
+          ),
+
+          ideal[person]
+
+        );
+
+    }
+
+
+    const paidTotal =
+      Object
+        .values(paid)
+        .reduce(
+
+          (sum, amount) =>
+            sum + amount,
+
+          0n
+
+        );
+
+
+    const burdenTotal =
+      Object
+        .values(
+          finalBurden
+        )
+        .reduce(
+
+          (sum, amount) =>
+            sum + amount,
+
+          0n
+
+        );
+
+
+    if (
+      allReceiptTotal
+      !== paidTotal
+
+      ||
+
+      paidTotal
+      !== burdenTotal
+
+      ||
+
+      allReceiptTotal
+      !== burdenTotal
+    ) {
+
+      throw new Error(
+        "検算に失敗しました。結果を確定できません。"
+      );
+
+    }
+
+
+    renderFinalResult(
+
+      allReceiptTotal,
+
+      paid,
+
+      ideal,
+
+      finalBurden,
+
+      adjustment
+
+    );
+
+
+    state.finalRemainder =
+      remainderPerson;
+
+
+    state.finalRounding =
+      el.finalRoundingMode.value;
+
+
+    saveData();
+
+
+  } catch (error) {
+
+    showFinalError(
+      error.message
+    );
+
+  }
+
+}
+
+
+/* =========================
+   精算方法
+   ========================= */
+
+
+function calculateTransfers(
+  paid,
+  burden
+) {
+
+  const creditors = [];
+
+  const debtors = [];
+
+
+  for (
+    const person
+    of state.people
+  ) {
+
+    const balance =
+      paid[person]
+      - burden[person];
+
+
+    if (
+      balance > 0n
+    ) {
+
+      creditors.push({
+
+        name:
+          person,
+
+        amount:
+          balance
+
+      });
+
+    }
+
+
+    if (
+      balance < 0n
+    ) {
+
+      debtors.push({
+
+        name:
+          person,
+
+        amount:
+          -balance
+
+      });
+
+    }
+
+  }
+
+
+  creditors.sort(
+    (a, b) => {
+
+      if (
+        a.amount
+        === b.amount
+      ) {
+
+        return 0;
+
+      }
+
+
+      return a.amount
+        > b.amount
+
+        ? -1
+
+        : 1;
+
+    }
+  );
+
+
+  debtors.sort(
+    (a, b) => {
+
+      if (
+        a.amount
+        === b.amount
+      ) {
+
+        return 0;
+
+      }
+
+
+      return a.amount
+        > b.amount
+
+        ? -1
+
+        : 1;
+
+    }
+  );
+
+
+  const transfers = [];
+
+
+  let debtorIndex =
+    0;
+
+
+  let creditorIndex =
+    0;
+
+
+  while (
+
+    debtorIndex
+    < debtors.length
+
+    &&
+
+    creditorIndex
+    < creditors.length
+
+  ) {
+
+    const debtor =
+      debtors[
+        debtorIndex
+      ];
+
+
+    const creditor =
+      creditors[
+        creditorIndex
+      ];
+
+
+    const amount =
+      debtor.amount
+      < creditor.amount
+
+        ? debtor.amount
+
+        : creditor.amount;
+
+
+    if (
+      amount > 0n
+    ) {
+
+      transfers.push({
+
+        from:
+          debtor.name,
+
+        to:
+          creditor.name,
+
+        amount
+
+      });
+
+    }
+
+
+    debtor.amount -=
+      amount;
+
+
+    creditor.amount -=
+      amount;
+
+
+    if (
+      debtor.amount === 0n
+    ) {
+
+      debtorIndex++;
+
+    }
+
+
+    if (
+      creditor.amount === 0n
+    ) {
+
+      creditorIndex++;
+
+    }
+
+  }
+
+
+  return transfers;
+
+}
+
+
+/* =========================
+   最終結果表示
+   ========================= */
+
+
+function renderFinalResult(
+  total,
+  paid,
+  ideal,
+  burden,
+  adjustment
+) {
+
+  el.finalBody.innerHTML =
+    "";
+
+
+  for (
+    const person
+    of state.people
+  ) {
+
+    const balance =
+      paid[person]
+      - burden[person];
+
+
+    const tr =
+      document.createElement(
+        "tr"
+      );
+
+
+    const nameCell =
+      document.createElement(
+        "td"
+      );
+
+
+    nameCell.textContent =
+      person;
+
+
+    const paidCell =
+      document.createElement(
+        "td"
+      );
+
+
+    paidCell.textContent =
+      formatYen(
+        paid[person]
+      );
+
+
+    const idealCell =
+      document.createElement(
+        "td"
+      );
+
+
+    idealCell.textContent =
+      formatFractionYen(
+        ideal[person]
+      );
+
+
+    const adjustmentCell =
+      document.createElement(
+        "td"
+      );
+
+
+    adjustmentCell.textContent =
+      formatSignedFractionYen(
+        adjustment[person]
+      );
+
+
+    const burdenCell =
+      document.createElement(
+        "td"
+      );
+
+
+    const strong =
+      document.createElement(
+        "strong"
+      );
+
+
+    strong.textContent =
+      formatYen(
+        burden[person]
+      );
+
+
+    burdenCell.appendChild(
+      strong
+    );
+
+
+    const balanceCell =
+      document.createElement(
+        "td"
+      );
+
+
+    balanceCell.textContent =
+      formatSignedYen(
+        balance
+      );
+
+
+    tr.appendChild(
+      nameCell
+    );
+
+
+    tr.appendChild(
+      paidCell
+    );
+
+
+    tr.appendChild(
+      idealCell
+    );
+
+
+    tr.appendChild(
+      adjustmentCell
+    );
+
+
+    tr.appendChild(
+      burdenCell
+    );
+
+
+    tr.appendChild(
+      balanceCell
+    );
+
+
+    el.finalBody
+      .appendChild(tr);
+
+  }
+
+
+  const paidTotal =
+    Object
+      .values(paid)
+      .reduce(
+
+        (sum, amount) =>
+          sum + amount,
+
+        0n
+
+      );
+
+
+  const burdenTotal =
+    Object
+      .values(burden)
+      .reduce(
+
+        (sum, amount) =>
+          sum + amount,
+
+        0n
+
+      );
+
+
+  el.sumReceipts
+    .textContent =
+      formatYen(total);
+
+
+  el.sumPaid
+    .textContent =
+      formatYen(
+        paidTotal
+      );
+
+
+  el.sumBurden
+    .textContent =
+      formatYen(
+        burdenTotal
+      );
+
+
+  const transfers =
+    calculateTransfers(
       paid,
       burden
-    ) {
-      const creditors = [];
-      const debtors = [];
+    );
 
-      for (
-        const name
-        of state.people
-      ) {
-        const balance =
-          paid[name]
-          - burden[name];
 
-        if (
-          balance > 0n
-        ) {
-          creditors.push({
-            name,
-            amount: balance
-          });
-        }
+  el.settlementList
+    .innerHTML = "";
 
-        if (
-          balance < 0n
-        ) {
-          debtors.push({
-            name,
-            amount: -balance
-          });
-        }
-      }
 
-      creditors.sort(
-        (a, b) => {
-          if (
-            a.amount === b.amount
-          ) {
-            return 0;
-          }
+  if (
+    transfers.length === 0
+  ) {
 
-          return a.amount > b.amount
-            ? -1
-            : 1;
-        }
+    const li =
+      document.createElement(
+        "li"
       );
 
-      debtors.sort(
-        (a, b) => {
-          if (
-            a.amount === b.amount
-          ) {
-            return 0;
-          }
 
-          return a.amount > b.amount
-            ? -1
-            : 1;
-        }
-      );
+    li.textContent =
+      "精算不要です。";
 
-      const transfers = [];
 
-      let debtorIndex = 0;
-      let creditorIndex = 0;
+    el.settlementList
+      .appendChild(li);
 
-      while (
-        debtorIndex <
-          debtors.length &&
-        creditorIndex <
-          creditors.length
-      ) {
-        const debtor =
-          debtors[debtorIndex];
+  } else {
 
-        const creditor =
-          creditors[
-            creditorIndex
-          ];
 
-        const amount =
-          debtor.amount
-          < creditor.amount
-            ? debtor.amount
-            : creditor.amount;
-
-        if (
-          amount > 0n
-        ) {
-          transfers.push({
-            from: debtor.name,
-            to: creditor.name,
-            amount
-          });
-        }
-
-        debtor.amount -= amount;
-        creditor.amount -= amount;
-
-        if (
-          debtor.amount === 0n
-        ) {
-          debtorIndex += 1;
-        }
-
-        if (
-          creditor.amount === 0n
-        ) {
-          creditorIndex += 1;
-        }
-      }
-
-      return transfers;
-    }
-
-    function calculate() {
-      hideError();
-      hideResult();
-
-      try {
-        if (
-          state.people.length < 2
-        ) {
-          throw new Error(
-            "参加者を2人以上追加してください。"
-          );
-        }
-
-        const total =
-          parsePositiveTotal(
-            el.totalInput.value
-          );
-
-        const payer =
-          el.payerSelect.value;
-
-        if (
-          !state.people.includes(
-            payer
-          )
-        ) {
-          throw new Error(
-            "立て替えた人を選んでください。"
-          );
-        }
-
-        if (
-          !state.people.includes(
-            el.remainderSelect.value
-          )
-        ) {
-          throw new Error(
-            "端数を負担する人を選んでください。"
-          );
-        }
-
-        const idealShares =
-          calculateIdealShares(
-            total
-          );
-
-        const rounded =
-          applyRounding(
-            total,
-            idealShares
-          );
-
-        const paid = {};
-
-        for (
-          const name
-          of state.people
-        ) {
-          paid[name] =
-            name === payer
-              ? total
-              : 0n;
-        }
-
-        const paidTotal =
-          Object.values(paid)
-            .reduce(
-              (sum, value) =>
-                sum + value,
-              0n
-            );
-
-        const burdenTotal =
-          Object.values(
-            rounded.finalBurden
-          )
-            .reduce(
-              (sum, value) =>
-                sum + value,
-              0n
-            );
-
-        if (
-          total !== paidTotal ||
-          paidTotal !== burdenTotal ||
-          total !== burdenTotal
-        ) {
-          throw new Error(
-            "検算に失敗しました。結果を確定できません。"
-          );
-        }
-
-        renderResult(
-          total,
-          paid,
-          idealShares,
-          rounded.finalBurden,
-          rounded.adjustment
-        );
-
-        saveState();
-
-      } catch (error) {
-        showError(
-          error.message ||
-          "計算中にエラーが発生しました。"
-        );
-      }
-    }
-
-    function renderResult(
-      total,
-      paid,
-      ideal,
-      burden,
-      adjustment
+    for (
+      const transfer
+      of transfers
     ) {
-      el.resultBody.innerHTML = "";
 
-      for (
-        const name
-        of state.people
-      ) {
-        const balance =
-          paid[name]
-          - burden[name];
-
-        const tr =
-          document.createElement("tr");
-
-        appendCell(
-          tr,
-          name,
-          true
+      const li =
+        document.createElement(
+          "li"
         );
 
-        appendCell(
-          tr,
-          formatYen(
-            paid[name]
-          )
-        );
 
-        appendCell(
-          tr,
-          formatFractionYen(
-            ideal[name]
-          )
-        );
+      li.textContent =
 
-        appendCell(
-          tr,
-          formatSignedFractionYen(
-            adjustment[name]
-          )
-        );
+        transfer.from
 
-        appendCell(
-          tr,
-          formatYen(
-            burden[name]
-          ),
-          false,
-          true
-        );
+        + "さん → "
 
-        appendCell(
-          tr,
-          formatSignedYen(
-            balance
-          )
-        );
+        + transfer.to
 
-        el.resultBody.appendChild(
-          tr
-        );
-      }
+        + "さんへ "
 
-      const transfers =
-        calculateTransfers(
-          paid,
-          burden
-        );
+        + formatYen(
+            transfer.amount
+          );
 
-      el.settlementList.innerHTML =
-        "";
+
+      el.settlementList
+        .appendChild(li);
+
+    }
+
+  }
+
+
+  el.finalCheck.textContent =
+
+    "全レシート合計："
+
+    + formatYen(total)
+
+    + "。支払済み金額と最終負担額の合計が一致しています。";
+
+
+  el.finalResult
+    .classList
+    .remove(
+      "hidden"
+    );
+
+
+  requestAnimationFrame(
+
+    () => {
+
+      el.finalResult
+        .scrollIntoView({
+
+          behavior:
+            "smooth",
+
+          block:
+            "start"
+
+        });
+
+    }
+
+  );
+
+}
+
+
+/* =========================
+   エラー等
+   ========================= */
+
+
+function showFormError(
+  message
+) {
+
+  el.formError.textContent =
+    message;
+
+
+  el.formError
+    .classList
+    .remove(
+      "hidden"
+    );
+
+}
+
+
+function hideFormError() {
+
+  el.formError.textContent =
+    "";
+
+
+  el.formError
+    .classList
+    .add(
+      "hidden"
+    );
+
+}
+
+
+function showFinalError(
+  message
+) {
+
+  el.finalError.textContent =
+    message;
+
+
+  el.finalError
+    .classList
+    .remove(
+      "hidden"
+    );
+
+}
+
+
+function hideFinalError() {
+
+  el.finalError.textContent =
+    "";
+
+
+  el.finalError
+    .classList
+    .add(
+      "hidden"
+    );
+
+}
+
+
+function hidePreview() {
+
+  state.draft =
+    null;
+
+
+  el.previewBox
+    .classList
+    .add(
+      "hidden"
+    );
+
+}
+
+
+function hideFinalResult() {
+
+  el.finalResult
+    .classList
+    .add(
+      "hidden"
+    );
+
+}
+
+
+/* =========================
+   イベント
+   ========================= */
+
+
+el.addPersonBtn
+  .addEventListener(
+
+    "click",
+
+    addPerson
+
+  );
+
+
+el.nameInput
+  .addEventListener(
+
+    "keydown",
+
+    event => {
 
       if (
-        transfers.length === 0
+        event.key
+        === "Enter"
       ) {
-        const li =
-          document.createElement("li");
 
-        li.textContent =
-          "精算不要です。";
+        event.preventDefault();
 
-        el.settlementList.appendChild(
-          li
-        );
-      } else {
-        for (
-          const transfer
-          of transfers
-        ) {
-          const li =
-            document.createElement(
-              "li"
-            );
+        addPerson();
 
-          li.textContent =
-            transfer.from +
-            "さん → " +
-            transfer.to +
-            "さんへ " +
-            formatYen(
-              transfer.amount
-            );
-
-          el.settlementList.appendChild(
-            li
-          );
-        }
       }
 
-      const paidTotal =
-        Object.values(paid)
-          .reduce(
-            (sum, value) =>
-              sum + value,
-            0n
-          );
-
-      const burdenTotal =
-        Object.values(burden)
-          .reduce(
-            (sum, value) =>
-              sum + value,
-            0n
-          );
-
-      el.summaryTotal.textContent =
-        formatYen(total);
-
-      el.summaryPaid.textContent =
-        formatYen(paidTotal);
-
-      el.summaryBurden.textContent =
-        formatYen(burdenTotal);
-
-      el.checkMessage.textContent =
-        "合計：" +
-        formatYen(total) +
-        "。会計金額・支払済み金額・最終負担額が一致しています。";
-
-      el.resultCard
-        .classList
-        .remove("hidden");
-
-      requestAnimationFrame(
-        () => {
-          el.resultCard.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        }
-      );
     }
 
-    function appendCell(
-      row,
-      text,
-      left = false,
-      strong = false
-    ) {
-      const td =
-        document.createElement("td");
+  );
 
-      if (strong) {
-        const b =
-          document.createElement(
-            "strong"
-          );
 
-        b.textContent = text;
+el.splitMode
+  .addEventListener(
 
-        td.appendChild(b);
-      } else {
-        td.textContent = text;
-      }
+    "change",
 
-      if (left) {
-        td.style.textAlign =
-          "left";
-      }
-
-      row.appendChild(td);
-    }
-
-    function showError(message) {
-      el.errorBox.textContent =
-        message;
-
-      el.errorBox
-        .classList
-        .remove("hidden");
-    }
-
-    function hideError() {
-      el.errorBox.textContent = "";
-
-      el.errorBox
-        .classList
-        .add("hidden");
-    }
-
-    function hideResult() {
-      el.resultCard
-        .classList
-        .add("hidden");
-    }
-
-    function renderAll() {
-      renderPeople();
-      renderSelects();
-
-      el.totalInput.value =
-        state.total;
-
-      el.splitMode.value =
-        state.splitMode;
-
-      el.roundingMode.value =
-        state.roundingMode;
+    () => {
 
       renderSplitSettings();
+
+      hidePreview();
+
     }
 
-    el.addPersonBtn.addEventListener(
-      "click",
-      addPerson
-    );
+  );
 
-    el.nameInput.addEventListener(
-      "keydown",
-      event => {
-        if (
-          event.key === "Enter"
-        ) {
-          event.preventDefault();
-          addPerson();
-        }
-      }
-    );
 
-    el.totalInput.addEventListener(
-      "input",
-      () => {
-        state.total =
-          el.totalInput.value;
+el.receiptTitle
+  .addEventListener(
 
-        hideResult();
-        saveState();
-      }
-    );
+    "input",
 
-    el.payerSelect.addEventListener(
-      "change",
-      () => {
-        state.payer =
-          el.payerSelect.value;
+    hidePreview
 
-        hideResult();
-        saveState();
-      }
-    );
+  );
 
-    el.remainderSelect.addEventListener(
-      "change",
-      () => {
-        state.remainder =
-          el.remainderSelect.value;
 
-        hideResult();
-        saveState();
-      }
-    );
+el.receiptTotal
+  .addEventListener(
 
-    el.splitMode.addEventListener(
-      "change",
-      () => {
-        state.splitMode =
-          el.splitMode.value;
+    "input",
 
-        renderSplitSettings();
-        hideResult();
-        saveState();
-      }
-    );
+    hidePreview
 
-    el.roundingMode.addEventListener(
-      "change",
-      () => {
-        state.roundingMode =
-          el.roundingMode.value;
+  );
 
-        hideResult();
-        saveState();
-      }
-    );
 
-    el.calculateBtn.addEventListener(
-      "click",
-      calculate
-    );
+el.payerSelect
+  .addEventListener(
 
-    el.resetBtn.addEventListener(
-      "click",
-      () => {
-        const ok =
-          window.confirm(
-            "参加者・金額・設定をすべて初期化しますか？"
-          );
+    "change",
 
-        if (!ok) {
-          return;
-        }
+    hidePreview
 
-        localStorage.removeItem(
-          STORAGE_KEY
+  );
+
+
+el.previewBtn
+  .addEventListener(
+
+    "click",
+
+    previewReceipt
+
+  );
+
+
+el.registerBtn
+  .addEventListener(
+
+    "click",
+
+    registerReceipt
+
+  );
+
+
+el.cancelEditBtn
+  .addEventListener(
+
+    "click",
+
+    resetReceiptForm
+
+  );
+
+
+el.finalCalcBtn
+  .addEventListener(
+
+    "click",
+
+    calculateFinal
+
+  );
+
+
+el.finalRemainderPerson
+  .addEventListener(
+
+    "change",
+
+    () => {
+
+      state.finalRemainder =
+        el.finalRemainderPerson.value;
+
+      hideFinalResult();
+
+      saveData();
+
+    }
+
+  );
+
+
+el.finalRoundingMode
+  .addEventListener(
+
+    "change",
+
+    () => {
+
+      state.finalRounding =
+        el.finalRoundingMode.value;
+
+      hideFinalResult();
+
+      saveData();
+
+    }
+
+  );
+
+
+el.resetAllBtn
+  .addEventListener(
+
+    "click",
+
+    () => {
+
+      const ok =
+        window.confirm(
+
+          "参加者・登録済み会計・設定をすべて初期化しますか？"
+
         );
 
-        window.location.reload();
-      }
-    );
 
-    loadState();
-    renderAll();
-  </script>
+      if (!ok) {
+
+        return;
+
+      }
+
+
+      localStorage.removeItem(
+        STORAGE_KEY
+      );
+
+
+      window.location.reload();
+
+    }
+
+  );
+
+
+/* =========================
+   起動
+   ========================= */
+
+
+loadData();
+
+
+renderPeople();
+
+
+renderPeopleSelects();
+
+
+renderBurdenChecks(
+  state.people
+);
+
+
+renderSplitSettings();
+
+
+renderReceipts();
+
+
+el.finalRoundingMode.value =
+  state.finalRounding;
+
+
+if (
+  state.people.includes(
+    state.finalRemainder
+  )
+) {
+
+  el.finalRemainderPerson.value =
+    state.finalRemainder;
+
+}
+
+</script>
 
 </body>
 </html>
